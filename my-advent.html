@@ -1,0 +1,2558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Festive Holiday Advent Calendar</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Mountains of Christmas for festive headings, Inter for clean UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Theme CSS Custom Properties (Dynamically updated per Level) */
+    :root {
+      --bg-gradient: radial-gradient(circle at top, #0f2922 0%, #0b192c 55%, #070d17 100%);
+      --title-gradient: linear-gradient(to right, #fde68a, #fde047, #fbbf24);
+      --accent-primary: #fbbf24;
+      --accent-secondary: #34d399;
+      --accent-glow: rgba(251, 191, 36, 0.35);
+      --panel-bg: rgba(15, 23, 42, 0.78);
+      --panel-border: rgba(71, 85, 105, 0.65);
+      --interior-bg: linear-gradient(145deg, #1e1b4b, #312e81);
+      --interior-border: rgba(251, 191, 36, 0.45);
+      --door-border-dashed: rgba(253, 224, 71, 0.55);
+      --door-back-bg: linear-gradient(135deg, #7f1d1d, #450a0a);
+      --door-t1: linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%);
+      --door-t2: linear-gradient(135deg, #047857 0%, #064e3b 100%);
+      --door-t3: linear-gradient(135deg, #b45309 0%, #78350f 100%);
+      --door-t4: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+      --cta-gradient: linear-gradient(to right, #fcd34d, #fde047, #fbbf24);
+    }
+
+    /* Level 2: Cyber Aurora Theme */
+    body[data-theme="aurora"] {
+      --bg-gradient: radial-gradient(circle at 20% 0%, #064e3b 0%, #0f172a 48%, #020617 100%);
+      --title-gradient: linear-gradient(to right, #67e8f9, #34d399, #a7f3d0);
+      --accent-primary: #22d3ee;
+      --accent-secondary: #10b981;
+      --accent-glow: rgba(34, 211, 238, 0.38);
+      --panel-bg: rgba(6, 24, 38, 0.82);
+      --panel-border: rgba(34, 211, 238, 0.32);
+      --interior-bg: linear-gradient(145deg, #042f2e, #0f172a);
+      --interior-border: rgba(34, 211, 238, 0.5);
+      --door-border-dashed: rgba(103, 232, 249, 0.55);
+      --door-back-bg: linear-gradient(135deg, #064e3b, #022c22);
+      --door-t1: linear-gradient(135deg, #0891b2 0%, #164e63 100%);
+      --door-t2: linear-gradient(135deg, #059669 0%, #064e3b 100%);
+      --door-t3: linear-gradient(135deg, #0284c7 0%, #1e3a8a 100%);
+      --door-t4: linear-gradient(135deg, #0d9488 0%, #115e59 100%);
+      --cta-gradient: linear-gradient(to right, #67e8f9, #34d399, #22d3ee);
+    }
+
+    /* Level 3: Quantum Frost Theme */
+    body[data-theme="quantum"] {
+      --bg-gradient: radial-gradient(circle at 50% -10%, #3b0764 0%, #1e1b4b 45%, #05030d 100%);
+      --title-gradient: linear-gradient(to right, #f0abfc, #e879f9, #c4b5fd);
+      --accent-primary: #e879f9;
+      --accent-secondary: #a855f7;
+      --accent-glow: rgba(232, 121, 249, 0.38);
+      --panel-bg: rgba(20, 12, 42, 0.84);
+      --panel-border: rgba(192, 132, 252, 0.35);
+      --interior-bg: linear-gradient(145deg, #2e1065, #0f172a);
+      --interior-border: rgba(232, 121, 249, 0.52);
+      --door-border-dashed: rgba(240, 171, 252, 0.55);
+      --door-back-bg: linear-gradient(135deg, #4c1d95, #1e1b4b);
+      --door-t1: linear-gradient(135deg, #7e22ce 0%, #3b0764 100%);
+      --door-t2: linear-gradient(135deg, #a21caf 0%, #4a044e 100%);
+      --door-t3: linear-gradient(135deg, #4338ca 0%, #1e1b4b 100%);
+      --door-t4: linear-gradient(135deg, #6d28d9 0%, #2e1065 100%);
+      --cta-gradient: linear-gradient(to right, #f0abfc, #c084fc, #e879f9);
+    }
+
+    /* Custom Typography & Base Theme */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-gradient);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.6s ease;
+    }
+
+    .font-festive {
+      font-family: 'Mountains of Christmas', Georgia, serif;
+    }
+
+    .theme-title-text {
+      background-image: var(--title-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .theme-panel {
+      background-color: var(--panel-bg);
+      border-color: var(--panel-border);
+      transition: background-color 0.4s ease, border-color 0.4s ease;
+    }
+
+    .theme-cta-btn {
+      background-image: var(--cta-gradient);
+    }
+
+    /* Falling Snow / Particle Canvas */
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* 3D Perspective Container for Advent Doors */
+    .door-perspective {
+      perspective: 1100px;
+    }
+
+    /* Door Wrapper */
+    .door-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1.08;
+      transform-style: preserve-3d;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Recessed Interior Behind the Door */
+    .door-interior {
+      position: absolute;
+      inset: 0;
+      border-radius: 1rem;
+      background: var(--interior-bg);
+      border: 2px solid var(--interior-border);
+      box-shadow: inset 0 8px 20px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem;
+      text-align: center;
+      z-index: 1;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.4s ease, border-color 0.4s ease, opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .door-card.is-open .door-interior {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .door-card.is-open .door-interior:hover {
+      box-shadow: inset 0 8px 20px rgba(0, 0, 0, 0.5), 0 0 18px var(--accent-glow);
+    }
+
+    /* The Hinged 3D Door Flap */
+    .door-flap {
+      position: absolute;
+      inset: 0;
+      border-radius: 1rem;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 0.75s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.4s ease;
+      z-index: 2;
+      box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    }
+
+    /* Front & Back Faces of the Door Flap */
+    .door-front,
+    .door-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 1rem;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    /* Door Front Styling */
+    .door-front {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 2px dashed var(--door-border-dashed);
+      padding: 0.5rem;
+      transition: border-color 0.3s ease, filter 0.3s ease;
+    }
+
+    /* Subtle Elevation & Border Highlight on Unopened Doors (No Interior Reveal) */
+    .door-card:not(.is-open):hover .door-flap,
+    .door-card:not(.is-open):focus-visible .door-flap {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 26px -4px rgba(0, 0, 0, 0.7), 0 0 16px var(--accent-glow);
+    }
+
+    .door-card:not(.is-open):hover .door-front,
+    .door-card:not(.is-open):focus-visible .door-front {
+      border-color: var(--accent-primary);
+      filter: brightness(1.08);
+    }
+
+    /* Opened State: Swing Door Open to the Left */
+    .door-card.is-open .door-flap {
+      transform: rotateY(-118deg);
+      box-shadow: -6px 10px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Back of the Swung-Open Door */
+    .door-back {
+      transform: rotateY(180deg);
+      background: var(--door-back-bg);
+      border: 2px solid var(--interior-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Dynamic Door Color Themes */
+    .theme-door-1 { background: var(--door-t1); }
+    .theme-door-2 { background: var(--door-t2); }
+    .theme-door-3 { background: var(--door-t3); }
+    .theme-door-4 { background: var(--door-t4); }
+
+    /* Friendly Shake Animation for Locked Future Days / Locked Levels */
+    @keyframes lockedShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-7px) rotate(-2deg); }
+      40% { transform: translateX(7px) rotate(2deg); }
+      60% { transform: translateX(-5px) rotate(-1deg); }
+      80% { transform: translateX(5px) rotate(1deg); }
+    }
+
+    .shake-locked {
+      animation: lockedShake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    /* Modal Backdrop & Entrance Transition */
+    .modal-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .modal-panel {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+    }
+
+    /* Quiz Option Button Hover & Focus Transitions */
+    .quiz-option-btn {
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .quiz-option-btn:not(:disabled):hover {
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body data-theme="evergreen" class="relative antialiased selection:bg-amber-400 selection:text-slate-900">
+
+  <!-- Falling Snow / Aurora / Starfield Background Canvas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Toast Notification Banner (Replaces alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none w-full max-w-md px-4 flex flex-col items-center gap-2"></div>
+
+  <!-- Main Application Container -->
+  <div class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10">
+
+    <!-- Header Section -->
+    <header class="text-center mb-6 sm:mb-8">
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/75 border border-slate-700/80 text-slate-200 text-xs sm:text-sm font-medium shadow-sm">
+          <span>✨</span>
+          <span id="date-status-badge">December Countdown</span>
+        </div>
+        <div id="debug-status-pill" class="hidden inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-fuchsia-950/90 border border-fuchsia-400/60 text-fuchsia-200 text-xs sm:text-sm font-semibold shadow-md">
+          <span>🛠️</span>
+          <span>DEBUG MODE ACTIVE (Typed "67")</span>
+          <button
+            id="exit-debug-btn"
+            type="button"
+            class="ml-1 px-2 py-0.5 rounded-full bg-fuchsia-500/30 hover:bg-fuchsia-500/50 border border-fuchsia-300/50 text-[11px] font-bold text-white transition cursor-pointer"
+            title="Exit Debug Mode and return to Release Mode"
+          >
+            Exit Debug
+          </button>
+        </div>
+      </div>
+
+      <h1 id="main-title" class="font-festive text-5xl sm:text-6xl md:text-7xl font-bold tracking-wide theme-title-text drop-shadow-sm">
+        24 Days of Winter, AI & Tech
+      </h1>
+      <p id="level-subtitle" class="mt-2.5 max-w-2xl mx-auto text-slate-300 text-sm sm:text-base leading-relaxed">
+        Level 1: Classic Holiday & Winter Warmth — Open a new door each day across <span class="text-sky-300 font-medium">❄️ Winter</span>, <span class="text-purple-300 font-medium">🤖 AI</span>, and <span class="text-emerald-300 font-medium">💻 Tech</span>!
+      </p>
+    </header>
+
+    <!-- Prominent Multi-Level Selector & Overall Score Bar -->
+    <section aria-label="Level Selector" class="theme-panel backdrop-blur-md border rounded-2xl p-4 sm:p-5 mb-5 shadow-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-slate-700/60">
+        <div class="flex items-center gap-2.5">
+          <span class="text-lg" aria-hidden="true">🧭</span>
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-100">Choose Your Advent Realm</h2>
+            <p class="text-xs text-slate-400">Earn points in each realm to unlock higher themes & 72 total challenges</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Overall Total Score across all 3 levels -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-900/90 border border-amber-400/40 text-xs sm:text-sm">
+            <span aria-hidden="true">🌟</span>
+            <span class="text-slate-300">Overall Total:</span>
+            <strong id="overall-score" class="text-amber-300 font-bold">0/72</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Level Cards Grid -->
+      <div id="level-selector-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- Control Bar: Current Level Status, Progress & Reset -->
+    <section aria-label="Calendar Controls" class="theme-panel backdrop-blur-md border rounded-2xl p-4 sm:p-5 mb-8 shadow-xl">
+      <div class="flex flex-col xl:flex-row items-center justify-between gap-4">
+
+        <!-- Left: Release / Debug Countdown Status Pill -->
+        <div class="flex flex-col sm:flex-row items-center gap-3 w-full xl:w-auto justify-center xl:justify-start">
+          <div id="release-status-card" class="flex items-center gap-3 bg-slate-900/80 px-4 py-2.5 rounded-xl border border-slate-700/80 w-full sm:w-auto">
+            <span id="release-status-icon" class="text-lg" aria-hidden="true">🎄</span>
+            <div class="flex flex-col">
+              <span id="mode-label" class="text-sm font-semibold text-amber-300">December Daily Advent</span>
+              <span id="mode-sublabel" class="text-xs text-slate-400">Doors unlock day-by-day in December</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center: Active Level Doors Opened & Quiz Score Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <!-- Doors Opened Pill -->
+          <div class="flex items-center gap-2.5 bg-slate-900/75 px-3.5 py-2 rounded-xl border border-slate-700/70">
+            <span class="text-base" aria-hidden="true">🎁</span>
+            <div class="text-xs sm:text-sm">
+              <span id="level-opened-label" class="text-slate-300">Level 1 Opened:</span>
+              <strong id="opened-count" class="text-amber-300 font-bold ml-1">0/24</strong>
+            </div>
+            <div class="w-16 sm:w-20 h-2 bg-slate-700 rounded-full overflow-hidden ml-1">
+              <div id="progress-bar" class="h-full bg-gradient-to-r from-emerald-400 to-amber-400 transition-all duration-500 rounded-full" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Active Level Quiz Score Pill -->
+          <div class="flex items-center gap-2.5 bg-slate-900/75 px-3.5 py-2 rounded-xl border border-amber-500/35 shadow-inner">
+            <span class="text-base" aria-hidden="true">🏆</span>
+            <div class="text-xs sm:text-sm">
+              <span id="level-score-label" class="text-slate-300">Level 1 Score:</span>
+              <strong id="quiz-score" class="text-emerald-300 font-bold ml-1">0/24</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Layout Shuffle & Two-Step Reset Controls -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 w-full xl:w-auto">
+          <!-- Layout Order Toggle (Classic 1-24 vs Randomized per level) -->
+          <button
+            id="layout-toggle-btn"
+            type="button"
+            class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-600/80 transition active:scale-95 cursor-pointer"
+            title="Switch between Classic 1–24 order and Randomized Advent order for this level"
+          >
+            <span id="layout-icon">🔀</span>
+            <span id="layout-text">Randomize Doors</span>
+          </button>
+
+          <!-- Reset Current Level Button -->
+          <button
+            id="reset-level-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-amber-950/75 hover:bg-amber-900/80 text-amber-200 border border-amber-700/60 transition active:scale-95 cursor-pointer"
+          >
+            <span>↺</span>
+            <span id="reset-level-text">Reset Level 1</span>
+          </button>
+
+          <!-- Reset All Levels Button -->
+          <button
+            id="reset-all-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-rose-950/75 hover:bg-rose-900/80 text-rose-200 border border-rose-700/60 transition active:scale-95 cursor-pointer"
+          >
+            <span>🗑️</span>
+            <span id="reset-all-text">Reset All</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 24-Door Responsive Advent Calendar Grid -->
+    <main>
+      <div
+        id="calendar-grid"
+        class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-5"
+        aria-label="Advent Calendar Doors"
+      >
+        <!-- Doors dynamically injected via JavaScript -->
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-12 text-center text-xs sm:text-sm text-slate-400">
+      <p>Made with holiday cheer ❄️ • Switch realms above to explore all 72 Winter, AI & Tech challenges.</p>
+    </footer>
+  </div>
+
+  <!-- Daily Quiz Modal -->
+  <div
+    id="surprise-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm modal-backdrop opacity-0"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-question-text"
+  >
+    <div
+      id="surprise-modal-panel"
+      class="relative w-full max-w-xl rounded-3xl bg-gradient-to-b from-slate-800 to-slate-900 border-2 border-amber-400/50 p-5 sm:p-7 shadow-2xl transform scale-95 opacity-0 modal-panel overflow-y-auto max-h-[92vh]"
+    >
+      <!-- Decorative Corner Sparkles -->
+      <div class="absolute -top-10 -right-10 w-32 h-32 bg-amber-400/10 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+      <!-- Close Button -->
+      <button
+        id="close-modal-btn"
+        type="button"
+        aria-label="Close quiz popup"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-700/70 hover:bg-slate-600 text-slate-200 flex items-center justify-center transition cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <!-- Top Header: Level Pill, Day Pill & Category Theme Badge -->
+      <div class="flex flex-wrap items-center justify-center gap-2 pr-8 mb-4">
+        <span
+          id="modal-level-badge"
+          class="inline-flex items-center px-3 py-1 rounded-full bg-slate-700/80 border border-slate-500/50 text-slate-200 text-xs font-bold uppercase tracking-wider"
+        >
+          ❄️ Level 1
+        </span>
+        <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 text-xs font-bold uppercase tracking-wider">
+          December <span id="modal-day-number" class="ml-1">1</span>
+        </span>
+        <span
+          id="modal-category-badge"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider border"
+        >
+          ❄️ Winter
+        </span>
+        <span
+          id="modal-debug-answer-pill"
+          class="hidden inline-flex items-center gap-1 px-3 py-1 rounded-full bg-fuchsia-500/25 border border-fuchsia-400/60 text-fuchsia-200 text-xs font-bold uppercase tracking-wider"
+        >
+          🛠️ Answer: Option A
+        </span>
+      </div>
+
+      <!-- Quiz Question -->
+      <div class="text-center mb-5">
+        <div id="modal-emoji" class="text-4xl sm:text-5xl mb-2.5 drop-shadow-md select-none" aria-hidden="true">
+          ❄️
+        </div>
+        <h2 id="modal-question-text" class="text-lg sm:text-xl font-bold text-slate-50 leading-snug">
+          Question goes here?
+        </h2>
+      </div>
+
+      <!-- 4 Multiple-Choice Options -->
+      <div id="modal-options-container" class="space-y-2.5 mb-5" role="group" aria-label="Quiz answer choices">
+        <!-- Buttons populated via JavaScript -->
+      </div>
+
+      <!-- Immediate Feedback & Trivia Explanation Box (Revealed once answered) -->
+      <div
+        id="modal-feedback-box"
+        class="hidden rounded-2xl p-4 border text-left transition-all duration-300 mb-5"
+      >
+        <div class="flex items-start gap-3">
+          <span id="modal-feedback-icon" class="text-xl shrink-0 mt-0.5" aria-hidden="true">✨</span>
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span id="modal-feedback-status" class="text-xs sm:text-sm font-bold uppercase tracking-wider">
+                Correct! +1 Point
+              </span>
+            </div>
+            <p id="modal-explanation-text" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              Explanation goes here.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Action Buttons: Next Unopened Door + Back to Calendar -->
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button
+          id="modal-next-door-btn"
+          type="button"
+          class="hidden flex-1 py-3 px-5 rounded-xl font-semibold text-white bg-slate-700 hover:bg-slate-600 border border-slate-500/60 shadow-md transition active:scale-98 cursor-pointer"
+        >
+          Next Unopened Door ➡️
+        </button>
+        <button
+          id="modal-done-btn"
+          type="button"
+          class="flex-1 py-3 px-6 rounded-xl font-semibold text-slate-950 theme-cta-btn hover:opacity-95 shadow-lg transition active:scale-98 cursor-pointer"
+        >
+          Back to Calendar ✨
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 3 Multi-Level Advent Calendar Realms
+     * Each level features its own visual theme, particle behavior, unlock rule, and 24-day quiz set.
+     */
+    const LEVELS_DATA = {
+      1: {
+        id: 1,
+        name: "Frosty Evergreen",
+        shortTag: "Classic Holiday",
+        icon: "❄️",
+        themeKey: "evergreen",
+        particleMode: "snow",
+        unlockRequirementText: "Starter Realm",
+        requiredPrevScore: 0,
+        subtitle: "Level 1: Classic Holiday & Winter Warmth — Festive traditions, winter wonders, and foundational AI & tech trivia.",
+        accentBadgeClass: "bg-amber-500/20 border-amber-400/50 text-amber-200",
+        quizzes: [
+          {
+            day: 1,
+            category: "Winter",
+            emoji: "❄️",
+            question: "How many sides or points does a classic natural snowflake crystal almost always have?",
+            options: ["4 sides", "6 sides", "8 sides", "12 sides"],
+            correctIndex: 1,
+            explanation: "Water molecules bond in a hexagonal lattice when they freeze, giving nearly every natural snowflake six-fold symmetry!"
+          },
+          {
+            day: 2,
+            category: "AI",
+            emoji: "🤖",
+            question: "What does the 'GPT' in ChatGPT stand for?",
+            options: [
+              "General Processing Terminal",
+              "Generative Pre-trained Transformer",
+              "Guided Pattern Technology",
+              "Global Predictive Tool"
+            ],
+            correctIndex: 1,
+            explanation: "Generative Pre-trained Transformers use the Transformer neural network architecture introduced in 2017 to generate human-like text."
+          },
+          {
+            day: 3,
+            category: "Tech",
+            emoji: "🎄",
+            question: "Who invented the first electric string of Christmas tree lights in 1882?",
+            options: [
+              "Nikola Tesla",
+              "Alexander Graham Bell",
+              "Edward H. Johnson",
+              "Grace Hopper"
+            ],
+            correctIndex: 2,
+            explanation: "Edward H. Johnson, a friend and business associate of Thomas Edison, hand-wired 80 red, white, and blue bulbs for his New York tree."
+          },
+          {
+            day: 4,
+            category: "Winter",
+            emoji: "🦌",
+            question: "What remarkable change happens to Arctic reindeer eyes during the dark winter months?",
+            options: [
+              "They glow bioluminescent green",
+              "They turn from gold to deep blue",
+              "They develop vertical cat pupils",
+              "They double in physical size"
+            ],
+            correctIndex: 1,
+            explanation: "A layer behind the reindeer's retina shifts from golden-yellow in summer to deep blue in winter, scattering light to boost night vision!"
+          },
+          {
+            day: 5,
+            category: "AI",
+            emoji: "🧠",
+            question: "In 1950, which computer scientist proposed a famous test to evaluate whether a machine can exhibit intelligent behavior?",
+            options: ["Alan Turing", "Ada Lovelace", "John von Neumann", "Claude Shannon"],
+            correctIndex: 0,
+            explanation: "Alan Turing introduced the 'Imitation Game'—now known as the Turing Test—in his landmark 1950 paper 'Computing Machinery and Intelligence'."
+          },
+          {
+            day: 6,
+            category: "Tech",
+            emoji: "📡",
+            question: "In what year was the very first SMS text message sent—and what festive greeting did it say?",
+            options: [
+              "1985 — 'Happy New Year'",
+              "1992 — 'Merry Christmas'",
+              "1999 — 'Let it Snow'",
+              "2001 — 'Ho Ho Ho'"
+            ],
+            correctIndex: 1,
+            explanation: "On December 3, 1992, engineer Neil Papworth sent the world's first SMS to a Vodafone colleague reading simply: 'Merry Christmas'!"
+          },
+          {
+            day: 7,
+            category: "Winter",
+            emoji: "🌌",
+            question: "What causes the colorful ribbons of the Northern Lights (Aurora Borealis) in winter skies?",
+            options: [
+              "Sunlight reflecting off polar icebergs",
+              "Charged solar particles colliding with Earth's atmosphere",
+              "High-altitude ice crystals refracting moonlight",
+              "Magnetic waves from Earth's inner core"
+            ],
+            correctIndex: 1,
+            explanation: "Electrically charged particles from the sun interact with oxygen and nitrogen gases in Earth's upper atmosphere, creating vibrant green and violet glows."
+          },
+          {
+            day: 8,
+            category: "AI",
+            emoji: "♟️",
+            question: "Which IBM supercomputer defeated world chess champion Garry Kasparov in 1997?",
+            options: ["Watson", "Deep Blue", "AlphaZero", "ENIAC"],
+            correctIndex: 1,
+            explanation: "IBM's Deep Blue evaluated up to 200 million chess positions per second to win a historic six-game match in May 1997."
+          },
+          {
+            day: 9,
+            category: "Tech",
+            emoji: "🐛",
+            question: "What actual object inspired the popularization of the term 'computer bug' in 1947?",
+            options: [
+              "A beetle stuck inside a keyboard",
+              "A moth trapped in a Harvard Mark II relay",
+              "A spider web short-circuiting a vacuum tube",
+              "An ant colony inside a punch-card reader"
+            ],
+            correctIndex: 1,
+            explanation: "Grace Hopper's team taped an actual moth found inside a relay of the Harvard Mark II computer into their logbook as the 'first actual case of bug being found'."
+          },
+          {
+            day: 10,
+            category: "Winter",
+            emoji: "⛄",
+            question: "Around what date does the Winter Solstice occur in the Northern Hemisphere?",
+            options: ["December 1", "December 12", "December 21", "December 31"],
+            correctIndex: 2,
+            explanation: "Usually falling on December 21 or 22, the Winter Solstice is the shortest day and longest night of the year—after which daylight steadily returns!"
+          },
+          {
+            day: 11,
+            category: "AI",
+            emoji: "🔤",
+            question: "In Large Language Models (LLMs), what are the small chunks of text (words or sub-words) that models process called?",
+            options: ["Pixels", "Tokens", "Qubits", "Voxels"],
+            correctIndex: 1,
+            explanation: "LLMs break text into 'tokens'—which can be whole words, syllables, or punctuation—averaging roughly 4 characters per token in English."
+          },
+          {
+            day: 12,
+            category: "Tech",
+            emoji: "🌐",
+            question: "What does 'HTTP' stand for at the start of website addresses?",
+            options: [
+              "HyperText Transfer Protocol",
+              "High-Tech Transmission Path",
+              "Host Terminal Traffic Process",
+              "Hyperlink Text Transport Program"
+            ],
+            correctIndex: 0,
+            explanation: "Tim Berners-Lee created HTTP in 1989 at CERN as the foundational protocol for fetching web pages across the World Wide Web."
+          },
+          {
+            day: 13,
+            category: "Winter",
+            emoji: "🎶",
+            question: "Which beloved winter holiday song was originally written in 1857 for Thanksgiving?",
+            options: ["Silent Night", "Jingle Bells", "Deck the Halls", "Frosty the Snowman"],
+            correctIndex: 1,
+            explanation: "James Lord Pierpont wrote 'One Horse Open Sleigh' (later 'Jingle Bells') in 1857, and it even became the first song broadcast from space in 1965!"
+          },
+          {
+            day: 14,
+            category: "AI",
+            emoji: "🎯",
+            question: "What is it called in AI when a machine learning model memorizes training data too closely and performs poorly on new data?",
+            options: ["Overfitting", "Hallucinating", "Quantization", "Backpropagation"],
+            correctIndex: 0,
+            explanation: "Overfitting happens when a model learns noise and specific details from its training set rather than general patterns that work on unseen examples."
+          },
+          {
+            day: 15,
+            category: "Tech",
+            emoji: "🛰️",
+            question: "How does NORAD famously track Santa Claus every December 24th?",
+            options: [
+              "Using Bluetooth beacons on his sleigh",
+              "Infrared sensors in satellites detecting Rudolph's nose",
+              "RFID tags sewn into Santa's velvet suit",
+              "Deep-sea sonar buoys"
+            ],
+            correctIndex: 1,
+            explanation: "Started by a misprinted phone number in a 1955 newspaper ad, NORAD's tradition playfully explains that infrared satellite sensors track Rudolph's bright red nose!"
+          },
+          {
+            day: 16,
+            category: "Winter",
+            emoji: "🐧",
+            question: "Which penguin species is the largest and breeds during the harsh Antarctic winter?",
+            options: ["Adélie Penguin", "Emperor Penguin", "Chinstrap Penguin", "Macaroni Penguin"],
+            correctIndex: 1,
+            explanation: "Emperor penguins can stand nearly 4 feet tall and huddle together in temperatures below -40°F (-40°C) to keep their eggs warm through winter."
+          },
+          {
+            day: 17,
+            category: "AI",
+            emoji: "🎨",
+            question: "Which technique do modern AI image generators (like Stable Diffusion) use to turn random static into clear pictures?",
+            options: [
+              "Ray Tracing",
+              "Diffusion Models",
+              "Binary Search Trees",
+              "Linear Regression"
+            ],
+            correctIndex: 1,
+            explanation: "Diffusion models learn how to gradually remove Gaussian noise step by step, sculpting clear, detailed artwork guided by a text prompt."
+          },
+          {
+            day: 18,
+            category: "Tech",
+            emoji: "💾",
+            question: "How many bits make up one standard byte of digital information?",
+            options: ["4 bits", "8 bits", "16 bits", "32 bits"],
+            correctIndex: 1,
+            explanation: "One byte equals 8 bits, allowing 256 (2⁸) possible combinations—enough to represent every standard ASCII character."
+          },
+          {
+            day: 19,
+            category: "Winter",
+            emoji: "🌡️",
+            question: "At what temperature do the Fahrenheit and Celsius scales read the exact same number?",
+            options: ["0 degrees", "-32 degrees", "-40 degrees", "-100 degrees"],
+            correctIndex: 2,
+            explanation: "At -40°, both thermometers match perfectly (-40°F = -40°C)—a true benchmark of deep winter chill!"
+          },
+          {
+            day: 20,
+            category: "AI",
+            emoji: "👁️",
+            question: "Which field of AI enables computers to identify objects, faces, and snowstorms in photos and live video?",
+            options: [
+              "Natural Language Processing",
+              "Computer Vision",
+              "Reinforcement Learning",
+              "Symbolic Logic"
+            ],
+            correctIndex: 1,
+            explanation: "Computer Vision powers everything from smartphone portrait mode and medical imaging to autonomous vehicle obstacle detection."
+          },
+          {
+            day: 21,
+            category: "Tech",
+            emoji: "👩‍💻",
+            question: "Who is widely recognized as the world's first computer programmer for her 1843 algorithm for the Analytical Engine?",
+            options: ["Marie Curie", "Ada Lovelace", "Hedy Lamarr", "Katherine Johnson"],
+            correctIndex: 1,
+            explanation: "Ada Lovelace wrote detailed notes on Charles Babbage's Analytical Engine, including an algorithm to compute Bernoulli numbers."
+          },
+          {
+            day: 22,
+            category: "Winter",
+            emoji: "🍪",
+            question: "Which English monarch is credited with commissioning the very first gingerbread men?",
+            options: [
+              "King Henry VIII",
+              "Queen Elizabeth I",
+              "Queen Victoria",
+              "King Richard the Lionheart"
+            ],
+            correctIndex: 1,
+            explanation: "Queen Elizabeth I delighted visiting foreign dignitaries by having royal bakers craft gingerbread figures baked in their likenesses!"
+          },
+          {
+            day: 23,
+            category: "AI",
+            emoji: "🎮",
+            question: "What type of AI learning trains an agent through trial, error, and rewards—similar to teaching a robot to navigate an icy maze?",
+            options: [
+              "Reinforcement Learning",
+              "Unsupervised Clustering",
+              "Data Compression",
+              "Rule-Based Parsing"
+            ],
+            correctIndex: 0,
+            explanation: "In Reinforcement Learning, an AI agent takes actions in an environment and receives rewards or penalties to discover the best strategy."
+          },
+          {
+            day: 24,
+            category: "Tech",
+            emoji: "🚀",
+            question: "What holiday prank did Gemini 6 astronauts play from Earth orbit on December 16, 1965?",
+            options: [
+              "They projected a giant hologram of a snowman",
+              "They reported a 'UFO' and played 'Jingle Bells' on a harmonica",
+              "They sent the first emoji from the Moon",
+              "They launched a candy cane into orbit"
+            ],
+            correctIndex: 1,
+            explanation: "Astronauts Wally Schirra and Thomas Stafford jokingly reported spotting a sleigh piloted by a man in a red suit, then played 'Jingle Bells' on smuggled bells and a harmonica!"
+          }
+        ]
+      },
+
+      2: {
+        id: 2,
+        name: "Cyber Aurora",
+        shortTag: "AI Frontier",
+        icon: "🤖",
+        themeKey: "aurora",
+        particleMode: "aurora",
+        unlockRequirementText: "Requires ≥12 pts in Level 1",
+        requiredPrevScore: 12,
+        subtitle: "Level 2: Northern Lights & AI Frontier — Intermediate neural networks, machine learning breakthroughs, and polar science.",
+        accentBadgeClass: "bg-cyan-500/20 border-cyan-400/50 text-cyan-200",
+        quizzes: [
+          {
+            day: 1,
+            category: "AI",
+            emoji: "⚡",
+            question: "What key mechanism allows Transformer models to weigh the importance of different words in a sentence simultaneously?",
+            options: ["Self-Attention", "Max Pooling", "Dropout", "K-Means Clustering"],
+            correctIndex: 0,
+            explanation: "Introduced in the 2017 'Attention Is All You Need' paper, Self-Attention lets models relate every token to every other token in parallel."
+          },
+          {
+            day: 2,
+            category: "Winter",
+            emoji: "🧊",
+            question: "Why does ice float on liquid water instead of sinking to the bottom of winter lakes?",
+            options: [
+              "Trapped air bubbles make all ice hollow",
+              "Hydrogen bonds form an open crystal lattice that is less dense than liquid water",
+              "Cold water pushes ice upward via convection currents",
+              "Salt minerals repel frozen water molecules"
+            ],
+            correctIndex: 1,
+            explanation: "Water expands by about 9% when it freezes into a hexagonal lattice, making ice less dense than liquid water and insulating aquatic life below!"
+          },
+          {
+            day: 3,
+            category: "Tech",
+            emoji: "🔐",
+            question: "What does HTTPS use to encrypt communication between your browser and a website?",
+            options: ["TLS / SSL", "FTP", "SMTP", "DHCP"],
+            correctIndex: 0,
+            explanation: "Transport Layer Security (TLS) encrypts data in transit so sensitive information cannot be read or tampered with on public networks."
+          },
+          {
+            day: 4,
+            category: "AI",
+            emoji: "📚",
+            question: "What does 'RAG' stand for when connecting an LLM to live external documents or databases?",
+            options: [
+              "Recursive Attention Graph",
+              "Retrieval-Augmented Generation",
+              "Randomized Algorithm Gradient",
+              "Rapid Automated Grounding"
+            ],
+            correctIndex: 1,
+            explanation: "Retrieval-Augmented Generation fetches relevant facts from a knowledge base first, dramatically reducing hallucinations and keeping answers up to date."
+          },
+          {
+            day: 5,
+            category: "Winter",
+            emoji: "❄️",
+            question: "What is 'graupel' in winter meteorology?",
+            options: [
+              "Freezing rain that turns into clear glaze on roads",
+              "Soft, pellet-like snow formed when supercooled water droplets freeze onto a snowflake",
+              "A sudden arctic wind gust over mountain peaks",
+              "Ice crystals forming inside cloud-free polar air"
+            ],
+            correctIndex: 1,
+            explanation: "Often called snow pellets or soft hail, graupel forms via riming when supercooled cloud droplets freeze onto a falling snow crystal."
+          },
+          {
+            day: 6,
+            category: "Tech",
+            emoji: "🐧",
+            question: "Which Finnish software engineer created the Linux kernel in 1991?",
+            options: ["Linus Torvalds", "Bjarne Stroustrup", "Guido van Rossum", "Brendan Eich"],
+            correctIndex: 0,
+            explanation: "Linus Torvalds began developing Linux as a hobby project in Helsinki—and fittingly chose Tux the penguin as its mascot!"
+          },
+          {
+            day: 7,
+            category: "AI",
+            emoji: "🧭",
+            question: "In vector databases and AI search, what are 'embeddings'?",
+            options: [
+              "Compressed ZIP archives of model weights",
+              "Numerical vector representations that capture semantic meaning",
+              "Hardware chips soldered onto a motherboard",
+              "HTML iframes inside a web application"
+            ],
+            correctIndex: 1,
+            explanation: "Embeddings map words, images, or concepts into high-dimensional coordinates where similar meanings sit close together mathematically."
+          },
+          {
+            day: 8,
+            category: "Winter",
+            emoji: "☀️",
+            question: "Why does fresh snow reflect up to 80–90% of incoming sunlight, keeping snowy regions cooler?",
+            options: [
+              "High Albedo effect",
+              "Rayleigh scattering",
+              "Coriolis deflection",
+              "Thermal inversion"
+            ],
+            correctIndex: 0,
+            explanation: "Albedo measures how much solar radiation a surface reflects; fresh snow has one of the highest albedos of any natural surface on Earth."
+          },
+          {
+            day: 9,
+            category: "Tech",
+            emoji: "🐳",
+            question: "What technology packages an application and all its dependencies into a portable, isolated container?",
+            options: ["Docker", "GraphQL", "WebAssembly", "Ethernet"],
+            correctIndex: 0,
+            explanation: "Docker popularized OS-level containerization so software runs reliably across laptops, test servers, and cloud clusters."
+          },
+          {
+            day: 10,
+            category: "AI",
+            emoji: "🎛️",
+            question: "In LLM generation settings, what does lowering the 'temperature' parameter toward 0 do?",
+            options: [
+              "Reduces GPU fan speed during inference",
+              "Makes outputs more deterministic, focused, and predictable",
+              "Increases creative randomness and wild word choices",
+              "Shortens the context window to 100 tokens"
+            ],
+            correctIndex: 1,
+            explanation: "A low temperature sharpens the probability distribution so the model favors the highest-probability next token, while higher values boost creativity."
+          },
+          {
+            day: 11,
+            category: "Winter",
+            emoji: "🐻‍❄️",
+            question: "What color is a polar bear's skin underneath its translucent, hollow fur?",
+            options: ["Pale pink", "Jet black", "Snow white", "Light silver"],
+            correctIndex: 1,
+            explanation: "Polar bears have black skin to absorb warming sunlight, while their clear, hollow hairs scatter visible light to appear snowy white!"
+          },
+          {
+            day: 12,
+            category: "Tech",
+            emoji: "⚡",
+            question: "What is the time complexity of Binary Search on a sorted list of n items?",
+            options: ["O(n)", "O(log n)", "O(n²)", "O(1)"],
+            correctIndex: 1,
+            explanation: "By halving the search space on every step, Binary Search finds an item among 1 billion sorted records in at most 30 comparisons!"
+          },
+          {
+            day: 13,
+            category: "AI",
+            emoji: "🏆",
+            question: "Which DeepMind AI system defeated world champion Lee Sedol in the board game Go in 2016?",
+            options: ["AlphaGo", "Deep Blue", "Stockfish", "OpenAI Five"],
+            correctIndex: 0,
+            explanation: "AlphaGo combined deep neural networks with Monte Carlo tree search to master Go—a game with more board positions than atoms in the observable universe."
+          },
+          {
+            day: 14,
+            category: "Winter",
+            emoji: "🌋",
+            question: "Which Arctic island nation heats nearly 90% of its homes using natural geothermal energy through winter?",
+            options: ["Iceland", "Greenland", "Svalbard", "Faroe Islands"],
+            correctIndex: 0,
+            explanation: "Iceland taps volcanic geothermal water and steam to heat homes, greenhouses, and outdoor swimming pools year-round."
+          },
+          {
+            day: 15,
+            category: "Tech",
+            emoji: "🌿",
+            question: "Which Git command downloads commits and files from a remote repository and immediately merges them into your current branch?",
+            options: ["git pull", "git init", "git stash", "git cherry-pick"],
+            correctIndex: 0,
+            explanation: "`git pull` performs a `git fetch` followed by a `git merge` (or rebase) to bring your local branch up to date."
+          },
+          {
+            day: 16,
+            category: "AI",
+            emoji: "🧬",
+            question: "Which AI breakthrough solved the 50-year grand challenge of predicting 3D protein structures from amino acid sequences?",
+            options: ["AlphaFold", "DALL-E", "Whisper", "YOLO"],
+            correctIndex: 0,
+            explanation: "DeepMind's AlphaFold predicted the 3D structures of over 200 million proteins, accelerating biology and medicine research worldwide."
+          },
+          {
+            day: 17,
+            category: "Winter",
+            emoji: "💎",
+            question: "What rare winter optical phenomenon creates glowing vertical pillars of light above streetlights on calm, freezing nights?",
+            options: ["Light Pillars", "Sun Dogs", "Fata Morgana", "Brocken Spectre"],
+            correctIndex: 0,
+            explanation: "Light pillars appear when millions of flat, hexagonal ice crystals float horizontally in frigid air and reflect ground lights downward like tiny mirrors."
+          },
+          {
+            day: 18,
+            category: "Tech",
+            emoji: "🎮",
+            question: "Why are GPUs (Graphics Processing Units) so effective for training deep neural networks?",
+            options: [
+              "They have thousands of cores optimized for parallel matrix math",
+              "They store data permanently without needing RAM",
+              "They run exclusively on optical laser circuits",
+              "They operate without generating any heat"
+            ],
+            correctIndex: 0,
+            explanation: "Neural networks rely heavily on matrix multiplications, which GPUs execute massively in parallel across thousands of specialized cores."
+          },
+          {
+            day: 19,
+            category: "AI",
+            emoji: "🤝",
+            question: "What does 'RLHF' stand for in aligning modern AI assistants to be helpful and safe?",
+            options: [
+              "Reinforcement Learning from Human Feedback",
+              "Recursive Logic for Heuristic Filtering",
+              "Real-Time Language Hierarchy Framework",
+              "Rapid Latent Hyperparameter Fusion"
+            ],
+            correctIndex: 0,
+            explanation: "RLHF trains a reward model from human preference rankings and fine-tunes the LLM to produce clearer, safer, and more helpful answers."
+          },
+          {
+            day: 20,
+            category: "Winter",
+            emoji: "🌲",
+            question: "How do evergreen conifers like spruce and pine survive freezing winters without dropping their needles?",
+            options: [
+              "Waxy coatings, narrow needles, and natural antifreeze sugars",
+              "They generate internal body heat like mammals",
+              "Their roots burrow down to Earth's warm mantle",
+              "They absorb liquid water directly from falling snow"
+            ],
+            correctIndex: 0,
+            explanation: "Conifers minimize water loss with a thick waxy cuticle and concentrate sugars and proteins inside cells to prevent ice crystal damage."
+          },
+          {
+            day: 21,
+            category: "Tech",
+            emoji: "🌍",
+            question: "Which protocol automatically translates human-friendly domain names (like example.com) into IP addresses?",
+            options: ["DNS", "ARP", "SSH", "ICMP"],
+            correctIndex: 0,
+            explanation: "The Domain Name System (DNS) acts as the Internet's distributed directory, resolving domain names to numerical IP addresses in milliseconds."
+          },
+          {
+            day: 22,
+            category: "AI",
+            emoji: "🖼️",
+            question: "Which neural network architecture uses sliding filters to detect edges, textures, and shapes in images?",
+            options: [
+              "Convolutional Neural Network (CNN)",
+              "Recurrent Neural Network (RNN)",
+              "Support Vector Machine (SVM)",
+              "Naive Bayes Classifier"
+            ],
+            correctIndex: 0,
+            explanation: "CNNs apply learnable convolutional kernels across image grids, building hierarchical visual features from simple edges to complex objects."
+          },
+          {
+            day: 23,
+            category: "Winter",
+            emoji: "🧭",
+            question: "At the geographic North Pole, which compass direction does every single direction away from you point?",
+            options: ["South", "East", "West", "Northwest"],
+            correctIndex: 0,
+            explanation: "Standing at 90° North latitude, every line of longitude radiates outward toward the equator—so every step you take goes due South!"
+          },
+          {
+            day: 24,
+            category: "AI",
+            emoji: "✨",
+            question: "What does 'Multimodal AI' mean?",
+            options: [
+              "A model capable of understanding and generating across multiple data types like text, images, audio, and video",
+              "Running the exact same prompt on five different laptops",
+              "A chatbot that only speaks in rhymes",
+              "An AI that switches off automatically at midnight"
+            ],
+            correctIndex: 0,
+            explanation: "Multimodal models process and reason jointly over text, vision, sound, and code—enabling richer, more natural human-AI collaboration!"
+          }
+        ]
+      },
+
+      3: {
+        id: 3,
+        name: "Quantum Frost",
+        shortTag: "Future Tech",
+        icon: "🚀",
+        themeKey: "quantum",
+        particleMode: "quantum",
+        unlockRequirementText: "Requires ≥14 pts in Level 2",
+        requiredPrevScore: 14,
+        subtitle: "Level 3: Deep Space & Future Tech — Quantum computing, advanced robotics, cryptography, and extreme winter engineering.",
+        accentBadgeClass: "bg-fuchsia-500/20 border-fuchsia-400/50 text-fuchsia-200",
+        quizzes: [
+          {
+            day: 1,
+            category: "Tech",
+            emoji: "⚛️",
+            question: "Unlike a classical bit (0 or 1), what quantum property allows a qubit to exist in a combination of both states simultaneously?",
+            options: ["Superposition", "Thermal Annealing", "Overclocking", "Packet Switching"],
+            correctIndex: 0,
+            explanation: "Superposition lets a qubit exist as a linear combination of |0⟩ and |1⟩ until measured, unlocking exponential state spaces for quantum algorithms."
+          },
+          {
+            day: 2,
+            category: "Winter",
+            emoji: "🪐",
+            question: "Which icy moon of Saturn shoots giant geysers of water vapor and ice crystals into space from its south polar subsurface ocean?",
+            options: ["Enceladus", "Titan", "Io", "Phobos"],
+            correctIndex: 0,
+            explanation: "NASA's Cassini spacecraft flew directly through Enceladus's icy plumes, detecting water, salts, silica, and organic molecules!"
+          },
+          {
+            day: 3,
+            category: "AI",
+            emoji: "🧩",
+            question: "In Mixture-of-Experts (MoE) AI architectures, how does the model stay fast despite having hundreds of billions of parameters?",
+            options: [
+              "A router activates only a small subset of specialized 'expert' sub-networks per token",
+              "It deletes half its weights after every sentence",
+              "It only processes vowels and skips consonants",
+              "It runs purely on browser cookies"
+            ],
+            correctIndex: 0,
+            explanation: "MoE models route each token to just a few top experts (e.g., 2 out of 16), combining massive knowledge capacity with fast inference."
+          },
+          {
+            day: 4,
+            category: "Tech",
+            emoji: "❄️",
+            question: "Why do superconducting quantum computers operate inside dilution refrigerators cooled to ~15 millikelvin (colder than outer space)?",
+            options: [
+              "To eliminate thermal noise that destroys fragile quantum states (decoherence)",
+              "To prevent the aluminum case from melting",
+              "Because copper wires only conduct electricity below freezing",
+              "To freeze liquid nitrogen into solid fuel"
+            ],
+            correctIndex: 0,
+            explanation: "At ~0.015 Kelvin (-273.135°C), superconducting circuits lose electrical resistance and thermal vibrations are suppressed so qubits stay coherent."
+          },
+          {
+            day: 5,
+            category: "Winter",
+            emoji: "🔬",
+            question: "What is the coldest theoretically possible temperature in the universe, where atomic thermal motion reaches its minimum?",
+            options: ["0 Kelvin (-273.15°C)", "-100 Kelvin", "-459.67°C", "0° Celsius"],
+            correctIndex: 0,
+            explanation: "Absolute zero (0 K or -273.15°C / -459.67°F) is the lower limit of the thermodynamic temperature scale."
+          },
+          {
+            day: 6,
+            category: "AI",
+            emoji: "🗜️",
+            question: "What optimization technique reduces the precision of an AI model's weights (e.g., from 16-bit floats to 4-bit integers) so it runs on consumer devices?",
+            options: ["Quantization", "Tokenization", "Augmentation", "Regularization"],
+            correctIndex: 0,
+            explanation: "Quantization dramatically shrinks memory usage and boosts speed while preserving nearly all of a model's reasoning accuracy."
+          },
+          {
+            day: 7,
+            category: "Tech",
+            emoji: "🔑",
+            question: "Which famous 1994 quantum algorithm threatens traditional RSA public-key encryption by efficiently factoring large integers?",
+            options: ["Shor's Algorithm", "Dijkstra's Algorithm", "PageRank", "QuickSort"],
+            correctIndex: 0,
+            explanation: "Peter Shor's algorithm shows that a sufficiently large fault-tolerant quantum computer could factor huge numbers exponentially faster than known classical algorithms."
+          },
+          {
+            day: 8,
+            category: "Winter",
+            emoji: "🏗️",
+            question: "Where is the Svalbard Global Seed Vault—designed to preserve Earth's crop biodiversity inside permafrost—located?",
+            options: [
+              "Spitsbergen island, Norway (well inside the Arctic Circle)",
+              "Reykjavik, Iceland",
+              "Anchorage, Alaska",
+              "McMurdo Station, Antarctica"
+            ],
+            correctIndex: 0,
+            explanation: "Built deep into a sandstone mountain on Spitsbergen in Svalbard, natural permafrost keeps the vault cold even if power were ever interrupted."
+          },
+          {
+            day: 9,
+            category: "AI",
+            emoji: "🔗",
+            question: "What is 'LoRA' (Low-Rank Adaptation) widely used for in modern AI engineering?",
+            options: [
+              "Efficiently fine-tuning large models by training tiny rank-decomposition adapter matrices",
+              "Connecting wireless IoT sensors over long distances",
+              "Rendering 3D ray-traced shadows in video games",
+              "Compressing audio files into MP3 format"
+            ],
+            correctIndex: 0,
+            explanation: "LoRA freezes the base model's weights and trains lightweight adapter layers, cutting fine-tuning memory and storage costs by over 90%."
+          },
+          {
+            day: 10,
+            category: "Tech",
+            emoji: "🕸️",
+            question: "What technology allows Rust, C++, and Go code to run at near-native speed securely inside web browsers?",
+            options: ["WebAssembly (Wasm)", "ActiveX", "VBScript", "Telnet"],
+            correctIndex: 0,
+            explanation: "WebAssembly is a portable binary instruction format supported by all modern browsers for high-performance web apps, games, and local AI."
+          },
+          {
+            day: 11,
+            category: "Winter",
+            emoji: "🔭",
+            question: "Why does the James Webb Space Telescope carry a 5-layer sunshield and cryocooler keeping instruments around 7 Kelvin?",
+            options: [
+              "So heat from the telescope itself doesn't blind its ultra-sensitive infrared detectors",
+              "To freeze rocket fuel for its return trip to Earth",
+              "To create artificial snow inside its mirror array",
+              "To keep solar panels from spinning too fast"
+            ],
+            correctIndex: 0,
+            explanation: "Because JWST observes faint infrared heat from the earliest galaxies, its instruments must be cryogenic so their own warmth doesn't swamp the signal."
+          },
+          {
+            day: 12,
+            category: "AI",
+            emoji: "🤖",
+            question: "In robotics and spatial AI, what does 'SLAM' stand for when a robot maps an unvisited snow-covered terrain?",
+            options: [
+              "Simultaneous Localization and Mapping",
+              "Sequential Linear Action Modeling",
+              "Sensor Latency Adjustment Module",
+              "Autonomous Laser Navigation Matrix"
+            ],
+            correctIndex: 0,
+            explanation: "SLAM enables autonomous robots and rovers to build a 3D map of an unknown environment while simultaneously tracking their own position within it."
+          },
+          {
+            day: 13,
+            category: "Tech",
+            emoji: "🛡️",
+            question: "In Zero-Knowledge Proofs (ZKP) in cryptography, what can a prover demonstrate to a verifier?",
+            options: [
+              "That a statement is true without revealing any underlying secret data",
+              "That a password is shorter than 4 characters",
+              "That two servers share the exact same hard drive",
+              "That an encryption key has expired"
+            ],
+            correctIndex: 0,
+            explanation: "Zero-knowledge cryptography lets you prove possession of a secret or validity of a computation without exposing the private information itself."
+          },
+          {
+            day: 14,
+            category: "Winter",
+            emoji: "🧊",
+            question: "How old is the oldest continuous ice core climate record drilled from Dome C in Antarctica (EPICA project)?",
+            options: ["~800,000 years old", "~12,000 years old", "~50,000 years old", "~5 million years old"],
+            correctIndex: 0,
+            explanation: "Tiny air bubbles trapped inside the 3.2 km deep EPICA ice core preserve direct samples of Earth's atmosphere going back 800,000 years!"
+          },
+          {
+            day: 15,
+            category: "AI",
+            emoji: "🧪",
+            question: "What is 'Synthetic Data' in machine learning?",
+            options: [
+              "Artificially generated data created by simulations or models to train AI when real data is scarce or private",
+              "Data stored exclusively on magnetic cassette tapes",
+              "Corrupted records removed during data cleaning",
+              "Handwritten notes scanned into PDFs"
+            ],
+            correctIndex: 0,
+            explanation: "Synthetic data helps train autonomous vehicles on rare winter edge cases and protects patient privacy in healthcare AI."
+          },
+          {
+            day: 16,
+            category: "Tech",
+            emoji: "🚀",
+            question: "Which open-source instruction set architecture (ISA) is challenging proprietary CPU designs with royalty-free custom silicon?",
+            options: ["RISC-V", "x86-64", "PowerPC", "SPARC"],
+            correctIndex: 0,
+            explanation: "RISC-V is an open standard ISA allowing researchers and companies worldwide to design custom processors and AI accelerators freely."
+          },
+          {
+            day: 17,
+            category: "Winter",
+            emoji: "⚡",
+            question: "What rare winter weather phenomenon combines heavy snowfall with thunder and lightning?",
+            options: ["Thundersnow", "Frost Quake", "Katabatic Surge", "Diamond Dust"],
+            correctIndex: 0,
+            explanation: "Thundersnow occurs when strong upward convective instability happens inside a winter snowstorm—muffled by snow so thunder sounds crisp and close!"
+          },
+          {
+            day: 18,
+            category: "AI",
+            emoji: "🧠",
+            question: "What is 'Test-Time Compute' (or inference-time scaling) in reasoning AI models?",
+            options: [
+              "Allowing a model to spend extra compute 'thinking' through multi-step chains of reasoning before answering",
+              "Measuring how fast a laptop boots up in cold weather",
+              "Deleting training checkpoints after deployment",
+              "Limiting prompts to a single word"
+            ],
+            correctIndex: 0,
+            explanation: "By allocating more compute during inference to explore, verify, and refine reasoning steps, models solve much harder math, coding, and science problems."
+          },
+          {
+            day: 19,
+            category: "Tech",
+            emoji: "🧲",
+            question: "How do Maglev (magnetic levitation) trains achieve speeds over 600 km/h with minimal friction?",
+            options: [
+              "Superconducting magnets lift and propel the train above the guideway without wheel-to-rail contact",
+              "Jet turbines mounted on every passenger car",
+              "Pressurized air cushions pumped through hollow tracks",
+              "Giant rubber conveyor belts under the rails"
+            ],
+            correctIndex: 0,
+            explanation: "Without rolling friction from wheels, Maglev trains glide smoothly on magnetic fields, overcoming only aerodynamic drag."
+          },
+          {
+            day: 20,
+            category: "Winter",
+            emoji: "🌊",
+            question: "What is a 'polynya' in polar oceanography?",
+            options: [
+              "An area of persistent open water surrounded by sea ice that acts as a vital winter oasis for Arctic wildlife",
+              "A towering freshwater iceberg calved from Greenland",
+              "A frozen waterfall inside a glacier cave",
+              "A type of snowshoe used by polar explorers"
+            ],
+            correctIndex: 0,
+            explanation: "Kept open by upwelling warm water or strong winds, polynyas serve as crucial breathing and feeding hotspots for whales, seals, and seabirds."
+          },
+          {
+            day: 21,
+            category: "AI",
+            emoji: "🤝",
+            question: "What open standard protocol introduced in late 2024 standardizes how AI assistants connect to external tools, APIs, and data sources?",
+            options: [
+              "Model Context Protocol (MCP)",
+              "Simple Mail Transfer Protocol (SMTP)",
+              "Border Gateway Protocol (BGP)",
+              "File Transfer Protocol (FTP)"
+            ],
+            correctIndex: 0,
+            explanation: "MCP acts like a universal 'USB-C port' for AI agents, letting models securely discover and invoke tools and data servers through a single standard."
+          },
+          {
+            day: 22,
+            category: "Tech",
+            emoji: "🔋",
+            question: "Why are solid-state batteries considered a major breakthrough for cold-weather electric vehicles and aerospace?",
+            options: [
+              "Replacing liquid electrolytes with solid materials boosts energy density, safety, and low-temperature resilience",
+              "They recharge solely from ambient moonlight",
+              "They contain zero metallic elements",
+              "They weigh ten times more than lead-acid batteries"
+            ],
+            correctIndex: 0,
+            explanation: "Solid electrolytes resist freezing and dendrite formation, delivering faster charging, higher range, and improved cold-weather performance."
+          },
+          {
+            day: 23,
+            category: "Winter",
+            emoji: "🛸",
+            question: "Which icy moon of Jupiter is a prime target of NASA's Europa Clipper mission due to its vast salty ocean beneath an icy crust?",
+            options: ["Europa", "Ganymede", "Callisto", "Amalthea"],
+            correctIndex: 0,
+            explanation: "Europa is thought to hold twice as much liquid water as all of Earth's oceans combined beneath a 15–25 km thick shell of ice."
+          },
+          {
+            day: 24,
+            category: "Tech",
+            emoji: "🌌",
+            question: "Which human-made spacecraft—launched in 1977—is currently the farthest object from Earth, cruising through interstellar space?",
+            options: ["Voyager 1", "New Horizons", "Pioneer 10", "Cassini"],
+            correctIndex: 0,
+            explanation: "Over 24 billion kilometers from Earth, Voyager 1 continues to transmit scientific data from beyond our Solar System's heliopause!"
+          }
+        ]
+      }
+    };
+
+    // Category Visual Styling Map
+    const CATEGORY_STYLES = {
+      Winter: {
+        icon: "❄️",
+        label: "Winter",
+        badgeClass: "bg-sky-500/20 border-sky-400/45 text-sky-200",
+        pillClass: "bg-sky-950/80 text-sky-200 border-sky-400/40"
+      },
+      AI: {
+        icon: "🤖",
+        label: "AI",
+        badgeClass: "bg-purple-500/20 border-purple-400/45 text-purple-200",
+        pillClass: "bg-purple-950/80 text-purple-200 border-purple-400/40"
+      },
+      Tech: {
+        icon: "💻",
+        label: "Tech",
+        badgeClass: "bg-emerald-500/20 border-emerald-400/45 text-emerald-200",
+        pillClass: "bg-emerald-950/80 text-emerald-200 border-emerald-400/40"
+      }
+    };
+
+    // Local Storage Keys
+    const STORAGE_KEYS = {
+      MULTI_LEVEL_STATE: "advent_multilevel_release_v1"
+    };
+
+    /**
+     * Create clean default per-level state object
+     */
+    function createDefaultLevelProgress() {
+      return {
+        openedDoors: [],
+        userAnswers: {}, // dayNumber -> selectedOptionIndex
+        isRandomized: false,
+        doorOrder: Array.from({ length: 24 }, (_, i) => i + 1)
+      };
+    }
+
+    // Application State (Defaults to Release Mode; typing "67" toggles Debug Mode)
+    let state = {
+      activeLevel: 1,
+      debugMode: false,
+      levels: {
+        1: createDefaultLevelProgress(),
+        2: createDefaultLevelProgress(),
+        3: createDefaultLevelProgress()
+      },
+      activeModalDay: null,
+      resetLevelConfirmPending: false,
+      resetLevelTimeoutId: null,
+      resetAllConfirmPending: false,
+      resetAllTimeoutId: null
+    };
+
+    // DOM Element References
+    const calendarGrid = document.getElementById("calendar-grid");
+    const levelSelectorGrid = document.getElementById("level-selector-grid");
+    const debugStatusPill = document.getElementById("debug-status-pill");
+    const exitDebugBtn = document.getElementById("exit-debug-btn");
+    const overallScoreEl = document.getElementById("overall-score");
+    const levelSubtitleEl = document.getElementById("level-subtitle");
+
+    const releaseStatusCard = document.getElementById("release-status-card");
+    const releaseStatusIcon = document.getElementById("release-status-icon");
+    const modeLabel = document.getElementById("mode-label");
+    const modeSublabel = document.getElementById("mode-sublabel");
+    const dateStatusBadge = document.getElementById("date-status-badge");
+    const levelOpenedLabel = document.getElementById("level-opened-label");
+    const levelScoreLabel = document.getElementById("level-score-label");
+    const openedCountEl = document.getElementById("opened-count");
+    const quizScoreEl = document.getElementById("quiz-score");
+    const progressBarEl = document.getElementById("progress-bar");
+    const layoutToggleBtn = document.getElementById("layout-toggle-btn");
+    const layoutText = document.getElementById("layout-text");
+    const layoutIcon = document.getElementById("layout-icon");
+    const resetLevelBtn = document.getElementById("reset-level-btn");
+    const resetLevelText = document.getElementById("reset-level-text");
+    const resetAllBtn = document.getElementById("reset-all-btn");
+    const resetAllText = document.getElementById("reset-all-text");
+    const toastContainer = document.getElementById("toast-container");
+
+    // Modal Elements
+    const surpriseModal = document.getElementById("surprise-modal");
+    const surpriseModalPanel = document.getElementById("surprise-modal-panel");
+    const closeModalBtn = document.getElementById("close-modal-btn");
+    const modalDoneBtn = document.getElementById("modal-done-btn");
+    const modalNextDoorBtn = document.getElementById("modal-next-door-btn");
+    const modalLevelBadge = document.getElementById("modal-level-badge");
+    const modalDayNumber = document.getElementById("modal-day-number");
+    const modalCategoryBadge = document.getElementById("modal-category-badge");
+    const modalDebugAnswerPill = document.getElementById("modal-debug-answer-pill");
+    const modalEmoji = document.getElementById("modal-emoji");
+    const modalQuestionText = document.getElementById("modal-question-text");
+    const modalOptionsContainer = document.getElementById("modal-options-container");
+    const modalFeedbackBox = document.getElementById("modal-feedback-box");
+    const modalFeedbackIcon = document.getElementById("modal-feedback-icon");
+    const modalFeedbackStatus = document.getElementById("modal-feedback-status");
+    const modalExplanationText = document.getElementById("modal-explanation-text");
+
+    /**
+     * Helper: Get active level config & progress
+     */
+    function getActiveLevelConfig() {
+      return LEVELS_DATA[state.activeLevel] || LEVELS_DATA[1];
+    }
+
+    function getLevelProgress(levelId) {
+      return state.levels[levelId];
+    }
+
+    /**
+     * Calculate score (0..24) for a specific level
+     */
+    function calculateLevelScore(levelId) {
+      const config = LEVELS_DATA[levelId];
+      const prog = state.levels[levelId];
+      if (!config || !prog) return 0;
+
+      let score = 0;
+      for (const quiz of config.quizzes) {
+        const chosen = prog.userAnswers[quiz.day];
+        if (typeof chosen === "number" && chosen === quiz.correctIndex) {
+          score++;
+        }
+      }
+      return score;
+    }
+
+    /**
+     * Calculate total score (0..72) across all 3 levels
+     */
+    function calculateOverallScore() {
+      return (
+        calculateLevelScore(1) +
+        calculateLevelScore(2) +
+        calculateLevelScore(3)
+      );
+    }
+
+    /**
+     * Determine whether a level is currently unlocked
+     */
+    function isLevelUnlocked(levelId) {
+      if (state.debugMode) return true;
+      if (levelId === 1) return true;
+      if (levelId === 2) return calculateLevelScore(1) >= LEVELS_DATA[2].requiredPrevScore;
+      if (levelId === 3) return calculateLevelScore(2) >= LEVELS_DATA[3].requiredPrevScore;
+      return false;
+    }
+
+    /**
+     * Load persisted multi-level state from localStorage safely
+     */
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.MULTI_LEVEL_STATE);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return;
+
+        if ([1, 2, 3].includes(parsed.activeLevel)) {
+          state.activeLevel = parsed.activeLevel;
+        }
+        if (typeof parsed.debugMode === "boolean") {
+          state.debugMode = parsed.debugMode;
+        }
+
+        if (parsed.levels && typeof parsed.levels === "object") {
+          for (const lvlId of [1, 2, 3]) {
+            const savedLvl = parsed.levels[lvlId];
+            if (savedLvl && typeof savedLvl === "object") {
+              const validDoors = Array.isArray(savedLvl.openedDoors)
+                ? savedLvl.openedDoors.filter(n => Number.isInteger(n) && n >= 1 && n <= 24)
+                : [];
+              const validAnswers =
+                savedLvl.userAnswers && typeof savedLvl.userAnswers === "object" && !Array.isArray(savedLvl.userAnswers)
+                  ? savedLvl.userAnswers
+                  : {};
+              const validOrder =
+                Array.isArray(savedLvl.doorOrder) && savedLvl.doorOrder.length === 24
+                  ? savedLvl.doorOrder
+                  : Array.from({ length: 24 }, (_, i) => i + 1);
+
+              state.levels[lvlId] = {
+                openedDoors: [...new Set(validDoors)],
+                userAnswers: validAnswers,
+                isRandomized: Boolean(savedLvl.isRandomized),
+                doorOrder: validOrder
+              };
+            }
+          }
+        }
+
+        // Guard against saved activeLevel being locked if debugMode is off
+        if (!isLevelUnlocked(state.activeLevel)) {
+          state.activeLevel = 1;
+        }
+      } catch (err) {
+        console.warn("Could not load multi-level state:", err);
+      }
+    }
+
+    /**
+     * Save state to localStorage safely
+     */
+    function saveState() {
+      try {
+        const payload = {
+          activeLevel: state.activeLevel,
+          debugMode: state.debugMode,
+          levels: state.levels
+        };
+        localStorage.setItem(STORAGE_KEYS.MULTI_LEVEL_STATE, JSON.stringify(payload));
+      } catch (err) {
+        console.warn("Could not save multi-level state:", err);
+      }
+    }
+
+    /**
+     * Apply the active level's visual theme to document body & particles
+     */
+    function applyActiveTheme() {
+      const config = getActiveLevelConfig();
+      document.body.setAttribute("data-theme", config.themeKey);
+      levelSubtitleEl.textContent = config.subtitle;
+    }
+
+    /**
+     * Check whether a specific December day (1-24) is unlocked
+     */
+    function isDayUnlocked(dayNumber) {
+      if (state.debugMode) return true;
+
+      const now = new Date();
+      if (now.getMonth() !== 11) return false;
+      return now.getDate() >= dayNumber;
+    }
+
+    /**
+     * Friendly message when clicking a locked door in Release Mode
+     */
+    function getLockedMessage(dayNumber) {
+      const now = new Date();
+      const month = now.getMonth();
+      const monthNames = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+      ];
+
+      if (month !== 11) {
+        return `Patience! It's currently ${monthNames[month]} ${now.getDate()}. Door #${dayNumber} unlocks on December ${dayNumber}!`;
+      }
+
+      const daysLeft = dayNumber - now.getDate();
+      return `No peeking! Door #${dayNumber} unlocks on December ${dayNumber} (${daysLeft} day${daysLeft === 1 ? "" : "s"} to go!).`;
+    }
+
+    /**
+     * Display a non-intrusive toast message
+     */
+    function showToast(message, variant = "info") {
+      while (toastContainer.children.length >= 2) {
+        toastContainer.removeChild(toastContainer.firstChild);
+      }
+
+      const toast = document.createElement("div");
+      const bgStyles =
+        variant === "locked"
+          ? "bg-slate-900/95 border-amber-400/70 text-amber-100"
+          : variant === "success"
+          ? "bg-emerald-950/95 border-emerald-400/70 text-emerald-100"
+          : "bg-slate-900/95 border-slate-600 text-slate-100";
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-2xl text-xs sm:text-sm font-medium backdrop-blur-md transition-all duration-300 opacity-0 translate-y-2 ${bgStyles}`;
+      toast.innerHTML = `
+        <span class="text-base shrink-0">${variant === "locked" ? "🔒" : variant === "success" ? "✨" : "🎄"}</span>
+        <span>${message}</span>
+      `;
+
+      toastContainer.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove("opacity-0", "translate-y-2");
+      });
+
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => {
+          if (toast.parentNode) {
+            toast.parentNode.removeChild(toast);
+          }
+        }, 300);
+      }, 3600);
+    }
+
+    /**
+     * Render the 3-Level Selector Cards
+     */
+    function renderLevelSelector() {
+      levelSelectorGrid.innerHTML = "";
+
+      for (const levelId of [1, 2, 3]) {
+        const cfg = LEVELS_DATA[levelId];
+        const prog = getLevelProgress(levelId);
+        const openedCount = prog.openedDoors.length;
+        const score = calculateLevelScore(levelId);
+        const unlocked = isLevelUnlocked(levelId);
+        const isActive = state.activeLevel === levelId;
+
+        const card = document.createElement("button");
+        card.type = "button";
+        card.setAttribute("aria-pressed", String(isActive));
+
+        let borderAndBgClass = "";
+        if (isActive) {
+          borderAndBgClass =
+            levelId === 1
+              ? "bg-gradient-to-br from-emerald-950/90 to-slate-900/95 border-amber-400 ring-2 ring-amber-400/40 shadow-lg"
+              : levelId === 2
+              ? "bg-gradient-to-br from-cyan-950/90 to-slate-900/95 border-cyan-400 ring-2 ring-cyan-400/40 shadow-lg"
+              : "bg-gradient-to-br from-purple-950/90 to-slate-900/95 border-fuchsia-400 ring-2 ring-fuchsia-400/40 shadow-lg";
+        } else if (unlocked) {
+          borderAndBgClass =
+            "bg-slate-900/70 hover:bg-slate-800/85 border-slate-700/80 hover:border-slate-500";
+        } else {
+          borderAndBgClass =
+            "bg-slate-950/75 border-slate-800/90 opacity-75 hover:opacity-90";
+        }
+
+        card.className = `text-left rounded-2xl p-3.5 sm:p-4 border transition-all duration-200 cursor-pointer flex flex-col justify-between gap-2.5 ${borderAndBgClass}`;
+
+        const statusBadge = !unlocked
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-950/90 border border-rose-500/40 text-[10px] font-bold text-rose-200">🔒 Locked</span>`
+          : isActive
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/50 text-[10px] font-bold text-amber-200">✨ Active</span>`
+          : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[10px] font-semibold text-emerald-200">🔓 Unlocked</span>`;
+
+        const subInfo = !unlocked
+          ? `<span class="text-[11px] text-rose-300/90 font-medium">${cfg.unlockRequirementText}</span>`
+          : `<span class="text-[11px] text-slate-400">${cfg.shortTag}</span>`;
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2 w-full">
+            <div class="flex items-center gap-2.5">
+              <span class="text-2xl select-none" aria-hidden="true">${cfg.icon}</span>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Level ${levelId}</div>
+                <div class="text-sm sm:text-base font-bold text-slate-100 leading-tight">${cfg.name}</div>
+              </div>
+            </div>
+            ${statusBadge}
+          </div>
+
+          <div class="flex items-center justify-between text-xs pt-2 border-t border-slate-700/50 w-full">
+            ${subInfo}
+            <div class="flex items-center gap-2 font-semibold">
+              <span class="text-slate-300">${openedCount}/24</span>
+              <span class="text-slate-600">•</span>
+              <span class="text-amber-300">${score}/24 pts</span>
+            </div>
+          </div>
+        `;
+
+        card.addEventListener("click", () => {
+          if (!isLevelUnlocked(levelId)) {
+            card.classList.remove("shake-locked");
+            void card.offsetWidth;
+            card.classList.add("shake-locked");
+            const prevLvl = levelId - 1;
+            const prevScore = calculateLevelScore(prevLvl);
+            showToast(
+              `Level ${levelId} (${cfg.name}) is locked! Score ${cfg.requiredPrevScore}+ pts in Level ${prevLvl} to unlock (Current: ${prevScore}/24).`,
+              "locked"
+            );
+            return;
+          }
+
+          if (state.activeLevel !== levelId) {
+            state.activeLevel = levelId;
+            clearPendingResets();
+            saveState();
+            applyActiveTheme();
+            updateControlsUI();
+            renderLevelSelector();
+            renderCalendar();
+            showToast(`Switched to Level ${levelId}: ${cfg.name} ${cfg.icon}`, "success");
+          }
+        });
+
+        levelSelectorGrid.appendChild(card);
+      }
+    }
+
+    /**
+     * Update UI controls (Release/Debug status, Date badge, Progress, Scores, Layout label)
+     */
+    function updateControlsUI() {
+      const now = new Date();
+      const monthNames = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+      ];
+      const formattedToday = `${monthNames[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
+
+      // Debug Mode Banner & Countdown Status Card
+      if (state.debugMode) {
+        debugStatusPill.classList.remove("hidden");
+        releaseStatusCard.className =
+          "flex items-center gap-3 bg-fuchsia-950/60 px-4 py-2.5 rounded-xl border border-fuchsia-400/50 w-full sm:w-auto";
+        releaseStatusIcon.textContent = "🛠️";
+        modeLabel.textContent = "Debug Preview Active";
+        modeLabel.className = "text-sm font-semibold text-fuchsia-300";
+        modeSublabel.textContent = "All levels & doors unlocked + quiz answers revealed";
+        dateStatusBadge.textContent = `Debug Mode • Today is ${formattedToday}`;
+      } else {
+        debugStatusPill.classList.add("hidden");
+        releaseStatusCard.className =
+          "flex items-center gap-3 bg-slate-900/80 px-4 py-2.5 rounded-xl border border-slate-700/80 w-full sm:w-auto";
+        releaseStatusIcon.textContent = "🎄";
+        modeLabel.textContent = "December Daily Advent";
+        modeLabel.className = "text-sm font-semibold text-amber-300";
+        modeSublabel.textContent =
+          now.getMonth() === 11
+            ? `Unlocked up to December ${Math.min(24, now.getDate())}`
+            : `Doors unlock starting December 1 (Today: ${monthNames[now.getMonth()]} ${now.getDate()})`;
+        dateStatusBadge.textContent = `December Countdown • ${formattedToday}`;
+      }
+
+      // Overall Total Score
+      overallScoreEl.textContent = `${calculateOverallScore()}/72`;
+
+      // Active Level Doors Opened & Quiz Score
+      const activeProg = getLevelProgress(state.activeLevel);
+      const openedCount = activeProg.openedDoors.length;
+      const score = calculateLevelScore(state.activeLevel);
+
+      levelOpenedLabel.textContent = `Level ${state.activeLevel} Opened:`;
+      levelScoreLabel.textContent = `Level ${state.activeLevel} Score:`;
+      openedCountEl.textContent = `${openedCount}/24`;
+      quizScoreEl.textContent = `${score}/24`;
+      progressBarEl.style.width = `${(openedCount / 24) * 100}%`;
+
+      if (!state.resetLevelConfirmPending) {
+        resetLevelText.textContent = `Reset Level ${state.activeLevel}`;
+      }
+
+      // Layout Toggle Button Label
+      if (activeProg.isRandomized) {
+        layoutText.textContent = "Classic 1–24 Order";
+        layoutIcon.textContent = "🔢";
+      } else {
+        layoutText.textContent = "Randomize Doors";
+        layoutIcon.textContent = "🔀";
+      }
+    }
+
+    /**
+     * Build the interior HTML for an opened door card
+     */
+    function buildDoorInteriorHTML(quiz) {
+      const catStyle = CATEGORY_STYLES[quiz.category];
+      const activeProg = getLevelProgress(state.activeLevel);
+      const userAnswer = activeProg.userAnswers[quiz.day];
+      const hasAnswered = typeof userAnswer === "number";
+      const isCorrect = hasAnswered && userAnswer === quiz.correctIndex;
+
+      let statusMarkup = `<span class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-[10px] font-semibold text-amber-200">Take Quiz ✨</span>`;
+
+      if (hasAnswered) {
+        if (isCorrect) {
+          statusMarkup = `<span class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/50 text-[10px] font-bold text-emerald-200">⭐ +1 Correct</span>`;
+        } else {
+          statusMarkup = `<span class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/50 text-[10px] font-semibold text-rose-200">✕ Reviewed</span>`;
+        }
+      }
+
+      return `
+        <div class="flex items-center justify-between w-full mb-1">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300/90">Dec ${quiz.day}</span>
+          <span class="px-1.5 py-0.5 rounded-md border text-[9px] font-bold uppercase tracking-wide ${catStyle.pillClass}">
+            ${catStyle.icon} ${catStyle.label}
+          </span>
+        </div>
+        <span class="text-2xl sm:text-3xl my-1 drop-shadow" aria-hidden="true">${quiz.emoji}</span>
+        <span class="text-[11px] font-medium text-slate-100 line-clamp-2 leading-tight">${quiz.category} Trivia</span>
+        ${statusMarkup}
+      `;
+    }
+
+    /**
+     * Render all 24 Advent Calendar doors for the active level
+     */
+    function renderCalendar() {
+      calendarGrid.innerHTML = "";
+      const activeConfig = getActiveLevelConfig();
+      const activeProg = getLevelProgress(state.activeLevel);
+      const openedSet = new Set(activeProg.openedDoors);
+      const doorThemes = ["theme-door-1", "theme-door-2", "theme-door-3", "theme-door-4"];
+
+      activeProg.doorOrder.forEach((dayNumber) => {
+        const quiz = activeConfig.quizzes.find(item => item.day === dayNumber);
+        const catStyle = CATEGORY_STYLES[quiz.category];
+        const isOpened = openedSet.has(dayNumber) && isDayUnlocked(dayNumber);
+        const unlocked = isDayUnlocked(dayNumber);
+        const themeClass = doorThemes[(dayNumber - 1) % doorThemes.length];
+        const optionLetters = ["A", "B", "C", "D"];
+
+        const perspectiveWrapper = document.createElement("div");
+        perspectiveWrapper.className = "door-perspective";
+
+        const doorCard = document.createElement("div");
+        doorCard.className = `door-card ${isOpened ? "is-open" : ""}`;
+        doorCard.setAttribute("role", "button");
+        doorCard.setAttribute("tabindex", "0");
+        doorCard.dataset.day = String(dayNumber);
+        doorCard.setAttribute(
+          "aria-label",
+          isOpened
+            ? `Level ${state.activeLevel} December ${dayNumber}, opened (${quiz.category} quiz). Click to view quiz.`
+            : unlocked
+            ? `Level ${state.activeLevel} December ${dayNumber}, ready to open (${quiz.category} quiz).`
+            : `Level ${state.activeLevel} December ${dayNumber}, locked until December ${dayNumber}.`
+        );
+
+        // Recessed Interior
+        const interior = document.createElement("div");
+        interior.className = "door-interior";
+        interior.innerHTML = buildDoorInteriorHTML(quiz);
+
+        // Hinged 3D Door Flap
+        const flap = document.createElement("div");
+        flap.className = "door-flap";
+
+        const debugAnswerHint = state.debugMode
+          ? `<span class="mt-1 px-1.5 py-0.5 rounded bg-fuchsia-950/90 border border-fuchsia-400/60 text-[9px] font-bold text-fuchsia-200 tracking-wide">Ans: ${optionLetters[quiz.correctIndex]}</span>`
+          : `<div class="w-1.5 h-1.5 rounded-full bg-amber-300/80 shadow mt-1.5" aria-hidden="true"></div>`;
+
+        const front = document.createElement("div");
+        front.className = `door-front ${themeClass}`;
+        front.innerHTML = `
+          <div class="absolute top-2.5 left-2.5 text-[11px] opacity-90" title="${quiz.category} Theme" aria-hidden="true">
+            ${catStyle.icon}
+          </div>
+          <div class="absolute top-2.5 right-2.5 text-xs opacity-85" aria-hidden="true">
+            ${unlocked ? "✨" : "🔒"}
+          </div>
+          <span class="font-festive text-4xl sm:text-5xl font-bold text-amber-100 drop-shadow-md leading-none">
+            ${dayNumber}
+          </span>
+          <span class="mt-1.5 text-[10px] uppercase tracking-widest font-semibold text-amber-200/85">
+            ${unlocked ? quiz.category : "Locked"}
+          </span>
+          ${debugAnswerHint}
+        `;
+
+        const back = document.createElement("div");
+        back.className = "door-back";
+        back.innerHTML = `<span class="text-amber-300/45 text-2xl" aria-hidden="true">${activeConfig.icon}</span>`;
+
+        flap.appendChild(front);
+        flap.appendChild(back);
+        doorCard.appendChild(interior);
+        doorCard.appendChild(flap);
+        perspectiveWrapper.appendChild(doorCard);
+        calendarGrid.appendChild(perspectiveWrapper);
+
+        // Click & Keyboard Interaction
+        const handleActivate = () => handleDoorClick(dayNumber, doorCard);
+        doorCard.addEventListener("click", handleActivate);
+        doorCard.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            handleActivate();
+          }
+        });
+      });
+    }
+
+    /**
+     * Handle clicking/tapping an Advent door
+     */
+    function handleDoorClick(dayNumber, doorCardEl) {
+      const activeConfig = getActiveLevelConfig();
+      const activeProg = getLevelProgress(state.activeLevel);
+      const quiz = activeConfig.quizzes.find(item => item.day === dayNumber);
+      if (!quiz) return;
+
+      // Check date lock first so locked doors never swing open or expose interior
+      if (!isDayUnlocked(dayNumber)) {
+        doorCardEl.classList.remove("is-open");
+        if (document.activeElement === doorCardEl) {
+          doorCardEl.blur();
+        }
+        doorCardEl.classList.remove("shake-locked");
+        void doorCardEl.offsetWidth;
+        doorCardEl.classList.add("shake-locked");
+        showToast(getLockedMessage(dayNumber), "locked");
+        return;
+      }
+
+      // If already opened, open quiz modal right away
+      if (activeProg.openedDoors.includes(dayNumber)) {
+        doorCardEl.classList.add("is-open");
+        openQuizModal(quiz);
+        return;
+      }
+
+      // Mark door as opened & swing open
+      activeProg.openedDoors.push(dayNumber);
+      saveState();
+      updateControlsUI();
+      renderLevelSelector();
+
+      doorCardEl.classList.add("is-open");
+      doorCardEl.setAttribute(
+        "aria-label",
+        `Level ${state.activeLevel} December ${dayNumber}, opened (${quiz.category} quiz). Click to view quiz.`
+      );
+
+      setTimeout(() => {
+        openQuizModal(quiz);
+      }, 420);
+    }
+
+    /**
+     * Find the next unopened (and unlocked) door in the active level
+     */
+    function findNextUnopenedDoor(currentDay) {
+      const activeProg = getLevelProgress(state.activeLevel);
+      const openedSet = new Set(activeProg.openedDoors);
+
+      // Search sequentially from currentDay + 1..24, then wrap 1..currentDay - 1
+      for (let offset = 1; offset <= 24; offset++) {
+        const candidate = ((currentDay - 1 + offset) % 24) + 1;
+        if (!openedSet.has(candidate) && isDayUnlocked(candidate)) {
+          return candidate;
+        }
+      }
+      return null;
+    }
+
+    /**
+     * Render the quiz options & feedback inside the modal for a given quiz item
+     */
+    function renderQuizModalContent(quiz) {
+      const activeConfig = getActiveLevelConfig();
+      const activeProg = getLevelProgress(state.activeLevel);
+      const catStyle = CATEGORY_STYLES[quiz.category];
+      const chosenIndex = activeProg.userAnswers[quiz.day];
+      const hasAnswered = typeof chosenIndex === "number";
+
+      modalLevelBadge.textContent = `${activeConfig.icon} Level ${state.activeLevel}`;
+      modalDayNumber.textContent = String(quiz.day);
+      modalCategoryBadge.className = `inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider border ${catStyle.badgeClass}`;
+      modalCategoryBadge.textContent = `${catStyle.icon} ${catStyle.label} Theme`;
+
+      modalEmoji.textContent = quiz.emoji;
+      modalQuestionText.textContent = quiz.question;
+
+      // Render 4 Option Buttons
+      modalOptionsContainer.innerHTML = "";
+      const optionLetters = ["A", "B", "C", "D"];
+
+      // Debug Mode Header Answer Pill
+      if (state.debugMode) {
+        modalDebugAnswerPill.classList.remove("hidden");
+        modalDebugAnswerPill.textContent = `🛠️ Answer: ${optionLetters[quiz.correctIndex]}`;
+      } else {
+        modalDebugAnswerPill.classList.add("hidden");
+      }
+
+      quiz.options.forEach((optionText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = hasAnswered;
+
+        let stateClasses =
+          "bg-slate-800/90 hover:bg-slate-700/90 border-slate-600/80 hover:border-amber-400/70 text-slate-100 cursor-pointer";
+        let badgeClasses =
+          "bg-slate-700 text-slate-200 border-slate-500/60";
+        let trailingIcon = "";
+
+        if (hasAnswered) {
+          if (idx === quiz.correctIndex) {
+            stateClasses =
+              "bg-emerald-950/90 border-emerald-400 text-emerald-100 shadow-md shadow-emerald-500/15 cursor-default";
+            badgeClasses =
+              "bg-emerald-500 text-slate-950 border-emerald-300 font-extrabold";
+            trailingIcon = `<span class="ml-auto text-base shrink-0" aria-hidden="true">✅</span>`;
+          } else if (idx === chosenIndex) {
+            stateClasses =
+              "bg-rose-950/90 border-rose-500 text-rose-100 cursor-default";
+            badgeClasses =
+              "bg-rose-500 text-white border-rose-300 font-extrabold";
+            trailingIcon = `<span class="ml-auto text-base shrink-0" aria-hidden="true">❌</span>`;
+          } else {
+            stateClasses =
+              "bg-slate-900/60 border-slate-800 text-slate-400 opacity-65 cursor-default";
+            badgeClasses =
+              "bg-slate-800 text-slate-500 border-slate-700";
+          }
+        } else if (state.debugMode && idx === quiz.correctIndex) {
+          // Debug Mode: highlight the correct answer before clicking while keeping options interactive
+          stateClasses =
+            "bg-emerald-950/65 hover:bg-emerald-900/80 border-emerald-400/85 ring-1 ring-emerald-400/50 text-emerald-100 shadow-md shadow-emerald-500/10 cursor-pointer";
+          badgeClasses =
+            "bg-emerald-400 text-slate-950 border-emerald-200 font-extrabold";
+          trailingIcon = `<span class="ml-auto px-2 py-0.5 rounded-md bg-fuchsia-500/25 border border-fuchsia-300/60 text-[10px] font-bold uppercase tracking-wider text-fuchsia-200 shrink-0">🛠️ Correct</span>`;
+        }
+
+        btn.className = `quiz-option-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl border text-left text-xs sm:text-sm font-medium ${stateClasses}`;
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-bold shrink-0 ${badgeClasses}">
+            ${optionLetters[idx]}
+          </span>
+          <span class="leading-snug flex-1">${optionText}</span>
+          ${trailingIcon}
+        `;
+
+        if (!hasAnswered) {
+          btn.addEventListener("click", () => handleQuizAnswerSelect(quiz, idx));
+        }
+
+        modalOptionsContainer.appendChild(btn);
+      });
+
+      // Show or Hide Feedback & Next Door Button
+      if (hasAnswered) {
+        const isCorrect = chosenIndex === quiz.correctIndex;
+        modalFeedbackBox.classList.remove("hidden");
+
+        if (isCorrect) {
+          modalFeedbackBox.className =
+            "rounded-2xl p-4 border text-left transition-all duration-300 mb-5 bg-emerald-950/70 border-emerald-400/50";
+          modalFeedbackIcon.textContent = "🎉";
+          modalFeedbackStatus.className =
+            "text-xs sm:text-sm font-bold uppercase tracking-wider text-emerald-300";
+          modalFeedbackStatus.textContent = "Correct! +1 Point";
+        } else {
+          modalFeedbackBox.className =
+            "rounded-2xl p-4 border text-left transition-all duration-300 mb-5 bg-rose-950/70 border-rose-400/50";
+          modalFeedbackIcon.textContent = "💡";
+          modalFeedbackStatus.className =
+            "text-xs sm:text-sm font-bold uppercase tracking-wider text-rose-300";
+          modalFeedbackStatus.textContent = `Not quite — Correct answer: ${quiz.options[quiz.correctIndex]}`;
+        }
+
+        modalExplanationText.textContent = quiz.explanation;
+
+        const nextDay = findNextUnopenedDoor(quiz.day);
+        if (nextDay !== null) {
+          modalNextDoorBtn.classList.remove("hidden");
+          modalNextDoorBtn.textContent = `Open Door #${nextDay} ➡️`;
+          modalNextDoorBtn.onclick = () => {
+            const nextCard = calendarGrid.querySelector(`.door-card[data-day="${nextDay}"]`);
+            if (nextCard) {
+              handleDoorClick(nextDay, nextCard);
+            }
+          };
+        } else {
+          modalNextDoorBtn.classList.add("hidden");
+        }
+      } else {
+        modalFeedbackBox.classList.add("hidden");
+        modalNextDoorBtn.classList.add("hidden");
+      }
+    }
+
+    /**
+     * Handle user selecting one of the 4 quiz answers
+     */
+    function handleQuizAnswerSelect(quiz, selectedIndex) {
+      const activeProg = getLevelProgress(state.activeLevel);
+      if (typeof activeProg.userAnswers[quiz.day] === "number") {
+        return;
+      }
+
+      const prevLvl2Unlocked = isLevelUnlocked(2);
+      const prevLvl3Unlocked = isLevelUnlocked(3);
+
+      activeProg.userAnswers[quiz.day] = selectedIndex;
+      saveState();
+      updateControlsUI();
+      renderLevelSelector();
+
+      // Re-render modal to lock options & show explanation
+      renderQuizModalContent(quiz);
+
+      // Update the corresponding door interior card in the background grid
+      const doorCardEl = calendarGrid.querySelector(`.door-card[data-day="${quiz.day}"]`);
+      if (doorCardEl) {
+        const interiorEl = doorCardEl.querySelector(".door-interior");
+        if (interiorEl) {
+          interiorEl.innerHTML = buildDoorInteriorHTML(quiz);
+        }
+      }
+
+      if (selectedIndex === quiz.correctIndex) {
+        if (!state.debugMode && !prevLvl2Unlocked && isLevelUnlocked(2)) {
+          showToast("🎉 Congratulations! You unlocked Level 2: Cyber Aurora!", "success");
+        } else if (!state.debugMode && !prevLvl3Unlocked && isLevelUnlocked(3)) {
+          showToast("🚀 Amazing! You unlocked Level 3: Quantum Frost!", "success");
+        } else {
+          showToast(`Correct! +1 point for Level ${state.activeLevel} (Total: ${calculateOverallScore()}/72)`, "success");
+        }
+      }
+    }
+
+    /**
+     * Open the daily quiz modal
+     */
+    function openQuizModal(quiz) {
+      state.activeModalDay = quiz.day;
+      renderQuizModalContent(quiz);
+
+      surpriseModal.classList.remove("hidden");
+      surpriseModal.classList.add("flex");
+
+      requestAnimationFrame(() => {
+        surpriseModal.classList.remove("opacity-0");
+        surpriseModalPanel.classList.remove("scale-95", "opacity-0");
+        surpriseModalPanel.classList.add("scale-100", "opacity-100");
+      });
+
+      closeModalBtn.focus();
+    }
+
+    /**
+     * Close the quiz modal
+     */
+    function closeSurpriseModal() {
+      const closedDay = state.activeModalDay;
+      state.activeModalDay = null;
+      surpriseModal.classList.add("opacity-0");
+      surpriseModalPanel.classList.remove("scale-100", "opacity-100");
+      surpriseModalPanel.classList.add("scale-95", "opacity-0");
+
+      if (closedDay !== null) {
+        const doorCardEl = calendarGrid.querySelector(`.door-card[data-day="${closedDay}"]`);
+        const activeProg = getLevelProgress(state.activeLevel);
+        const genuinelyOpened = activeProg.openedDoors.includes(closedDay) && isDayUnlocked(closedDay);
+        if (doorCardEl && !genuinelyOpened) {
+          doorCardEl.classList.remove("is-open");
+          if (document.activeElement === doorCardEl || doorCardEl.contains(document.activeElement)) {
+            doorCardEl.blur();
+          }
+        }
+      }
+
+      if (closeModalBtn === document.activeElement) {
+        closeModalBtn.blur();
+      }
+
+      setTimeout(() => {
+        surpriseModal.classList.add("hidden");
+        surpriseModal.classList.remove("flex");
+      }, 240);
+    }
+
+    /**
+     * Toggle Secret Debug Mode ("67" code) ON or OFF
+     */
+    function setDebugMode(enabled) {
+      if (state.debugMode === enabled) return;
+      state.debugMode = enabled;
+
+      // When exiting Debug Mode, fall back to Level 1 if currently viewing a locked level
+      if (!state.debugMode && !isLevelUnlocked(state.activeLevel)) {
+        state.activeLevel = 1;
+        applyActiveTheme();
+      }
+
+      saveState();
+      updateControlsUI();
+      renderLevelSelector();
+      renderCalendar();
+
+      // If a quiz modal is currently open, refresh it immediately to show/hide answer hints
+      if (state.activeModalDay !== null && !surpriseModal.classList.contains("hidden")) {
+        const activeConfig = getActiveLevelConfig();
+        const quiz = activeConfig.quizzes.find(item => item.day === state.activeModalDay);
+        if (quiz) {
+          renderQuizModalContent(quiz);
+        }
+      }
+
+      if (state.debugMode) {
+        showToast("🛠️ Debug Mode Activated! All levels & doors unlocked + answers revealed.", "success");
+      } else {
+        showToast("🎄 Debug Mode Deactivated — Release Mode restored.", "info");
+      }
+    }
+
+    exitDebugBtn.addEventListener("click", () => {
+      setDebugMode(false);
+    });
+
+    /**
+     * Secret Keyboard Sequence Listener: Typing "67" anywhere toggles Debug Mode
+     */
+    let secretKeyBuffer = "";
+    let secretKeyResetTimer = null;
+
+    document.addEventListener("keydown", (e) => {
+      // Ignore if typing inside an input/textarea or holding modifier keys
+      const tag = e.target && e.target.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.ctrlKey || e.metaKey || e.altKey) {
+        return;
+      }
+
+      if (e.key && e.key.length === 1) {
+        secretKeyBuffer = (secretKeyBuffer + e.key).slice(-6);
+        clearTimeout(secretKeyResetTimer);
+        secretKeyResetTimer = setTimeout(() => {
+          secretKeyBuffer = "";
+        }, 2000);
+
+        if (secretKeyBuffer.endsWith("67")) {
+          secretKeyBuffer = "";
+          setDebugMode(!state.debugMode);
+        }
+      }
+    });
+
+    /**
+     * Toggle Classic 1-24 Order vs Randomized Door Order for active level
+     */
+    layoutToggleBtn.addEventListener("click", () => {
+      const activeProg = getLevelProgress(state.activeLevel);
+      activeProg.isRandomized = !activeProg.isRandomized;
+
+      if (activeProg.isRandomized) {
+        const shuffled = Array.from({ length: 24 }, (_, i) => i + 1);
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        activeProg.doorOrder = shuffled;
+        showToast(`Level ${state.activeLevel} doors shuffled into Advent order!`, "info");
+      } else {
+        activeProg.doorOrder = Array.from({ length: 24 }, (_, i) => i + 1);
+        showToast(`Level ${state.activeLevel} doors arranged in classic 1–24 order.`, "info");
+      }
+
+      saveState();
+      updateControlsUI();
+      renderCalendar();
+    });
+
+    /**
+     * Helper to clear pending two-step reset confirmations
+     */
+    function clearPendingResets() {
+      if (state.resetLevelConfirmPending) {
+        state.resetLevelConfirmPending = false;
+        clearTimeout(state.resetLevelTimeoutId);
+        resetLevelText.textContent = `Reset Level ${state.activeLevel}`;
+        resetLevelBtn.classList.remove("bg-amber-600", "text-slate-950", "border-amber-400");
+        resetLevelBtn.classList.add("bg-amber-950/75", "text-amber-200", "border-amber-700/60");
+      }
+      if (state.resetAllConfirmPending) {
+        state.resetAllConfirmPending = false;
+        clearTimeout(state.resetAllTimeoutId);
+        resetAllText.textContent = "Reset All";
+        resetAllBtn.classList.remove("bg-rose-600", "text-white", "border-rose-400");
+        resetAllBtn.classList.add("bg-rose-950/75", "text-rose-200", "border-rose-700/60");
+      }
+    }
+
+    /**
+     * Two-step Reset Progress for Active Level
+     */
+    resetLevelBtn.addEventListener("click", () => {
+      if (!state.resetLevelConfirmPending) {
+        clearPendingResets();
+        state.resetLevelConfirmPending = true;
+        resetLevelText.textContent = `Confirm Level ${state.activeLevel}?`;
+        resetLevelBtn.classList.remove("bg-amber-950/75", "text-amber-200", "border-amber-700/60");
+        resetLevelBtn.classList.add("bg-amber-600", "text-slate-950", "border-amber-400");
+
+        state.resetLevelTimeoutId = setTimeout(() => {
+          clearPendingResets();
+        }, 4000);
+        return;
+      }
+
+      const lvlId = state.activeLevel;
+      const keepRandomized = state.levels[lvlId].isRandomized;
+      const keepOrder = state.levels[lvlId].doorOrder;
+      state.levels[lvlId] = {
+        openedDoors: [],
+        userAnswers: {},
+        isRandomized: keepRandomized,
+        doorOrder: keepOrder
+      };
+
+      clearPendingResets();
+      saveState();
+      updateControlsUI();
+      renderLevelSelector();
+      renderCalendar();
+      showToast(`Level ${lvlId} doors and quiz score have been reset!`, "info");
+    });
+
+    /**
+     * Two-step Reset All Levels Progress
+     */
+    resetAllBtn.addEventListener("click", () => {
+      if (!state.resetAllConfirmPending) {
+        clearPendingResets();
+        state.resetAllConfirmPending = true;
+        resetAllText.textContent = "Confirm Reset All?";
+        resetAllBtn.classList.remove("bg-rose-950/75", "text-rose-200", "border-rose-700/60");
+        resetAllBtn.classList.add("bg-rose-600", "text-white", "border-rose-400");
+
+        state.resetAllTimeoutId = setTimeout(() => {
+          clearPendingResets();
+        }, 4000);
+        return;
+      }
+
+      for (const lvlId of [1, 2, 3]) {
+        const keepRandomized = state.levels[lvlId].isRandomized;
+        const keepOrder = state.levels[lvlId].doorOrder;
+        state.levels[lvlId] = {
+          openedDoors: [],
+          userAnswers: {},
+          isRandomized: keepRandomized,
+          doorOrder: keepOrder
+        };
+      }
+
+      clearPendingResets();
+      saveState();
+      updateControlsUI();
+      renderLevelSelector();
+      renderCalendar();
+      showToast("All 3 levels and total score (0/72) have been reset!", "info");
+    });
+
+    // Modal Close Listeners
+    closeModalBtn.addEventListener("click", closeSurpriseModal);
+    modalDoneBtn.addEventListener("click", closeSurpriseModal);
+    surpriseModal.addEventListener("click", (e) => {
+      if (e.target === surpriseModal) {
+        closeSurpriseModal();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !surpriseModal.classList.contains("hidden")) {
+        closeSurpriseModal();
+      }
+    });
+
+    /**
+     * Theme-Aware Ambient Canvas Particles (Snowflakes / Aurora Orbs / Quantum Stars)
+     */
+    function initAmbientCanvas() {
+      const canvas = document.getElementById("snow-canvas");
+      const ctx = canvas.getContext("2d");
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      const particleCount = Math.min(85, Math.floor((width * height) / 17000));
+      const particles = Array.from({ length: particleCount }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.6 + 1,
+        speedY: Math.random() * 0.85 + 0.3,
+        speedX: Math.random() * 0.5 - 0.25,
+        opacity: Math.random() * 0.55 + 0.2,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, width, height);
+        const mode = getActiveLevelConfig().particleMode;
+
+        for (const p of particles) {
+          p.phase += 0.025;
+          ctx.beginPath();
+
+          if (mode === "snow") {
+            // Level 1: Gentle white snowflakes falling downward
+            p.y += p.speedY;
+            p.x += p.speedX + Math.sin(p.phase) * 0.2;
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${p.opacity})`;
+            ctx.fill();
+          } else if (mode === "aurora") {
+            // Level 2: Drifting cyan & emerald aurora motes rising gently
+            p.y -= p.speedY * 0.7;
+            p.x += Math.cos(p.phase) * 0.45;
+            ctx.arc(p.x, p.y, p.r * 1.25, 0, Math.PI * 2);
+            ctx.fillStyle =
+              p.r > 2.2
+                ? `rgba(34, 211, 238, ${p.opacity * 0.85})`
+                : `rgba(52, 211, 153, ${p.opacity * 0.85})`;
+            ctx.fill();
+          } else {
+            // Level 3: Twinkling magenta & violet quantum stars
+            p.y += p.speedY * 0.25;
+            p.x += p.speedX * 0.4;
+            const twinkle = 0.35 + Math.abs(Math.sin(p.phase)) * 0.65;
+            ctx.arc(p.x, p.y, p.r * 1.15, 0, Math.PI * 2);
+            ctx.fillStyle =
+              p.r > 2.1
+                ? `rgba(232, 121, 249, ${p.opacity * twinkle})`
+                : `rgba(196, 181, 253, ${p.opacity * twinkle})`;
+            ctx.fill();
+          }
+
+          if (p.y > height + 6) {
+            p.y = -6;
+            p.x = Math.random() * width;
+          } else if (p.y < -6) {
+            p.y = height + 6;
+            p.x = Math.random() * width;
+          }
+          if (p.x > width + 6) p.x = -6;
+          if (p.x < -6) p.x = width + 6;
+        }
+
+        requestAnimationFrame(animateParticles);
+      }
+
+      animateParticles();
+    }
+
+    // Initialize Application on Window Load
+    window.addEventListener("load", () => {
+      loadState();
+      applyActiveTheme();
+      updateControlsUI();
+      renderLevelSelector();
+      renderCalendar();
+      initAmbientCanvas();
+    });
+  </script>
+</body>
+</html>

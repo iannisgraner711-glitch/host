@@ -40,9 +40,10 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      height: 100vh;
+      min-height: 100vh;
       margin: 0;
       padding: 16px;
+      box-sizing: border-box;
       transition: background 0.4s ease;
     }
 
@@ -129,6 +130,14 @@
       border: 2px solid #34d399;
     }
 
+    /* Advent Calendar Winter Button Styling */
+    .btn-advent {
+      background: linear-gradient(135deg, #0ea5e9 0%, #1d4ed8 55%, #065f46 100%);
+      color: #f0f9ff;
+      border: 2px solid #bae6fd;
+      box-shadow: 0 10px 24px rgba(14, 165, 233, 0.28), 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+
     svg {
       width: 28px;
       height: 28px;
@@ -146,7 +155,7 @@
   </select>
 
   <h1>Choose a Game</h1>
-  
+
   <div class="btn-container">
     <!-- UNO Button -->
     <a href="https://uno-ig.onrender.com" target="_blank" rel="noopener noreferrer" class="button btn-uno">
@@ -169,11 +178,27 @@
     </a>
 
     <!-- New Front-End HTML Game Button -->
-    <a href="new-game.html" class="button btn-new" target="_blank">
+    <a href="new-game.html" class="button btn-new" target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <polygon points="5 3 19 12 5 21 5 3"></polygon>
       </svg>
       <span>Chess v2</span>
+    </a>
+
+    <!-- Advent Calendar Winter Button -->
+    <a href="my-advent.html" class="button btn-advent" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#e0f2fe" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="2" x2="12" y2="22"></line>
+        <path d="M8.5 5.5L12 9l3.5-3.5"></path>
+        <path d="M8.5 18.5L12 15l3.5 3.5"></path>
+        <line x1="3.34" y1="7" x2="20.66" y2="17"></line>
+        <path d="M7.5 4.8l1.2 4.3-4.3 1.2"></path>
+        <path d="M16.5 19.2l-1.2-4.3 4.3-1.2"></path>
+        <line x1="20.66" y1="7" x2="3.34" y2="17"></line>
+        <path d="M19.5 10.3l-4.3-1.2 1.2-4.3"></path>
+        <path d="M4.5 13.7l4.3 1.2-1.2 4.3"></path>
+      </svg>
+      <span>Advent Calendar</span>
     </a>
   </div>
 
