@@ -228,7 +228,7 @@
     .theme-door-3 { background: var(--door-t3); }
     .theme-door-4 { background: var(--door-t4); }
 
-    /* Friendly Shake Animation for Locked Future Days / Locked Levels */
+    /* Friendly Shake Animation for Locked Future Days */
     @keyframes lockedShake {
       0%, 100% { transform: translateX(0) rotate(0deg); }
       20% { transform: translateX(-7px) rotate(-2deg); }
@@ -329,7 +329,7 @@
           <span class="text-lg" aria-hidden="true">🧭</span>
           <div>
             <h2 class="text-sm sm:text-base font-bold text-slate-100">Choose Your Advent Realm</h2>
-            <p class="text-xs text-slate-400">Earn points in each realm to unlock higher themes &amp; 72 total challenges</p>
+            <p class="text-xs text-slate-400">All 3 realms are unlocked to explore — switch anytime across 72 total challenges</p>
           </div>
         </div>
 
@@ -707,8 +707,8 @@
         </div>
 
         <div class="p-3.5 rounded-2xl bg-slate-900/75 border border-slate-700/70">
-          <strong class="text-cyan-300 block mb-0.5">🧭 3 Themed Realms &amp; Progression</strong>
-          Score <strong>12+ pts</strong> in Level 1 (<em>Frosty Evergreen</em>) to unlock Level 2 (<em>Cyber Aurora</em>), and <strong>14+ pts</strong> in Level 2 to unlock Level 3 (<em>Quantum Frost</em>).
+          <strong class="text-cyan-300 block mb-0.5">🧭 3 Unlocked Themed Realms</strong>
+          All 3 realms — Level 1 (<em>Frosty Evergreen</em>), Level 2 (<em>Cyber Aurora</em>), and Level 3 (<em>Quantum Frost</em>) — are unlocked from the start so you can play any difficulty track anytime!
         </div>
 
         <div class="p-3.5 rounded-2xl bg-slate-900/75 border border-slate-700/70">
@@ -718,7 +718,7 @@
 
         <div class="p-3.5 rounded-2xl bg-fuchsia-950/40 border border-fuchsia-400/40">
           <strong class="text-fuchsia-200 block mb-0.5">🛠️ Secret Debug Mode ("67")</strong>
-          Type <strong>67</strong> anywhere on the page to toggle Debug Mode—unlocking all levels and doors and highlighting the correct answer on quizzes.
+          Type <strong>67</strong> anywhere on the page to toggle Debug Mode—unlocking all future December doors and highlighting the correct answers on quizzes.
         </div>
       </div>
 
@@ -806,7 +806,8 @@
   <script>
     /**
      * 3 Multi-Level Advent Calendar Realms
-     * Each level features its own visual theme, particle behavior, unlock rule, and 24-day quiz set.
+     * All 3 levels are unlocked in Release Mode so players can explore any realm immediately,
+     * while answers remain hidden unless Debug Mode ("67") is toggled.
      */
     const LEVELS_DATA = {
       1: {
@@ -1135,8 +1136,8 @@
         icon: "🤖",
         themeKey: "aurora",
         particleMode: "aurora",
-        unlockRequirementText: "Requires ≥12 pts in Level 1",
-        requiredPrevScore: 12,
+        unlockRequirementText: "Unlocked Realm",
+        requiredPrevScore: 0,
         subtitle: "Level 2: Northern Lights & AI Frontier — Intermediate neural networks, machine learning breakthroughs, and polar science.",
         quizzes: [
           {
@@ -1444,8 +1445,8 @@
         icon: "🚀",
         themeKey: "quantum",
         particleMode: "quantum",
-        unlockRequirementText: "Requires ≥14 pts in Level 2",
-        requiredPrevScore: 14,
+        unlockRequirementText: "Unlocked Realm",
+        requiredPrevScore: 0,
         subtitle: "Level 3: Deep Space & Future Tech — Quantum computing, advanced robotics, cryptography, and extreme winter engineering.",
         quizzes: [
           {
@@ -2049,14 +2050,10 @@
     }
 
     /**
-     * Determine whether a level is currently unlocked
+     * All 3 levels are unlocked in Release Mode as well as Debug Mode.
      */
     function isLevelUnlocked(levelId) {
-      if (state.debugMode) return true;
-      if (levelId === 1) return true;
-      if (levelId === 2) return calculateLevelScore(1) >= LEVELS_DATA[2].requiredPrevScore;
-      if (levelId === 3) return calculateLevelScore(2) >= LEVELS_DATA[3].requiredPrevScore;
-      return false;
+      return Boolean(LEVELS_DATA[levelId]);
     }
 
     /**
@@ -2287,17 +2284,13 @@
 
         card.className = `text-left rounded-2xl p-3.5 sm:p-4 border transition-all duration-200 cursor-pointer flex flex-col justify-between gap-2.5 ${borderAndBgClass}`;
 
-        const liveBadge = !unlocked
-          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-950/90 border border-rose-500/40 text-[10px] font-bold text-rose-200">🔒 Locked</span>`
-          : openedCount === 24
+        const liveBadge = openedCount === 24
           ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/25 border border-amber-300/60 text-[10px] font-bold text-amber-200">🏆 Complete</span>`
           : isActive
           ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-[10px] font-bold text-emerald-200">● Active</span>`
           : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-[10px] font-semibold text-cyan-200">🔓 Unlocked</span>`;
 
-        const subInfo = !unlocked
-          ? `<span class="text-[11px] text-rose-300/90 font-medium">${cfg.unlockRequirementText}</span>`
-          : `<span class="text-[11px] text-slate-400">${cfg.shortTag} • ${openedPct}%</span>`;
+        const subInfo = `<span class="text-[11px] text-slate-400">${cfg.shortTag} • ${openedPct}%</span>`;
 
         const barColorClass =
           levelId === 1
@@ -2333,20 +2326,6 @@
         `;
 
         card.addEventListener("click", () => {
-          if (!isLevelUnlocked(levelId)) {
-            SoundFX.locked();
-            card.classList.remove("shake-locked");
-            void card.offsetWidth;
-            card.classList.add("shake-locked");
-            const prevLvl = levelId - 1;
-            const prevScore = calculateLevelScore(prevLvl);
-            showToast(
-              `Level ${levelId} (${cfg.name}) is locked! Score ${cfg.requiredPrevScore}+ pts in Level ${prevLvl} to unlock (Current: ${prevScore}/24).`,
-              "locked"
-            );
-            return;
-          }
-
           if (state.activeLevel !== levelId) {
             state.activeLevel = levelId;
             clearPendingResets();
@@ -2448,7 +2427,7 @@
         releaseStatusIcon.textContent = "🛠️";
         modeLabel.textContent = "Debug Preview Active";
         modeLabel.className = "text-sm font-semibold text-fuchsia-300";
-        modeSublabel.textContent = "All levels & doors unlocked + quiz answers revealed";
+        modeSublabel.textContent = "All future doors unlocked + quiz answers revealed";
         dateStatusBadge.textContent = `Debug Mode • Today is ${formattedToday}`;
       } else {
         debugStatusPill.classList.add("hidden");
@@ -2459,8 +2438,8 @@
         modeLabel.className = "text-sm font-semibold text-amber-300";
         modeSublabel.textContent =
           now.getMonth() === 11
-            ? `Unlocked up to December ${Math.min(24, now.getDate())}`
-            : `Doors unlock starting December 1 (Today: ${monthNames[now.getMonth()]} ${now.getDate()})`;
+            ? `All 3 realms open • Unlocked up to December ${Math.min(24, now.getDate())}`
+            : `All 3 realms open • Doors unlock starting December 1 (Today: ${monthNames[now.getMonth()]} ${now.getDate()})`;
         dateStatusBadge.textContent = `December Countdown • ${formattedToday}`;
       }
 
@@ -2650,6 +2629,7 @@
         const flap = document.createElement("div");
         flap.className = "door-flap";
 
+        // Only show answer hint badge when Debug Mode ("67") is enabled
         const debugAnswerHint = state.debugMode
           ? `<span class="mt-1 px-1.5 py-0.5 rounded bg-fuchsia-950/90 border border-fuchsia-400/60 text-[9px] font-bold text-fuchsia-200 tracking-wide">Ans: ${optionLetters[quiz.correctIndex]}</span>`
           : `<div class="w-1.5 h-1.5 rounded-full bg-amber-300/80 shadow mt-1.5" aria-hidden="true"></div>`;
@@ -2831,7 +2811,7 @@
       }
       useHintBtn.onclick = () => handleUseHint(quiz);
 
-      // Debug Mode Header Answer Pill
+      // Debug Mode Header Answer Pill (Strictly hidden in Release Mode)
       if (state.debugMode) {
         modalDebugAnswerPill.classList.remove("hidden");
         modalDebugAnswerPill.textContent = `🛠️ Answer: ${optionLetters[quiz.correctIndex]}`;
@@ -2880,6 +2860,7 @@
             "bg-slate-900 text-slate-600 border-slate-800";
           trailingIcon = `<span class="ml-auto text-[11px] font-semibold text-slate-500 no-underline shrink-0">Eliminated</span>`;
         } else if (state.debugMode && idx === quiz.correctIndex) {
+          // Only highlighted in Debug Mode ("67"), never in Release Mode
           stateClasses =
             "bg-emerald-950/65 hover:bg-emerald-900/80 border-emerald-400/85 ring-1 ring-emerald-400/50 text-emerald-100 shadow-md shadow-emerald-500/10 cursor-pointer";
           badgeClasses =
@@ -2954,10 +2935,7 @@
         return;
       }
 
-      const prevLvl2Unlocked = isLevelUnlocked(2);
-      const prevLvl3Unlocked = isLevelUnlocked(3);
       const isCorrect = selectedIndex === quiz.correctIndex;
-
       activeProg.userAnswers[quiz.day] = selectedIndex;
 
       if (isCorrect) {
@@ -2980,21 +2958,8 @@
       }
 
       if (isCorrect) {
-        const unlockedLvl2Now = !state.debugMode && !prevLvl2Unlocked && isLevelUnlocked(2);
-        const unlockedLvl3Now = !state.debugMode && !prevLvl3Unlocked && isLevelUnlocked(3);
-
-        if (unlockedLvl2Now || unlockedLvl3Now) {
-          SoundFX.levelUnlock();
-          showToast(
-            unlockedLvl2Now
-              ? "🎉 Congratulations! You unlocked Level 2: Cyber Aurora!"
-              : "🚀 Amazing! You unlocked Level 3: Quantum Frost!",
-            "success"
-          );
-        } else {
-          SoundFX.correct();
-          showToast(`Correct! +1 point (Streak: ${state.answerStreak} • Total: ${calculateOverallScore()}/72)`, "success");
-        }
+        SoundFX.correct();
+        showToast(`Correct! +1 point (Streak: ${state.answerStreak} • Total: ${calculateOverallScore()}/72)`, "success");
       } else {
         SoundFX.wrong();
       }
@@ -3098,11 +3063,6 @@
       if (state.debugMode === enabled) return;
       state.debugMode = enabled;
 
-      if (!state.debugMode && !isLevelUnlocked(state.activeLevel)) {
-        state.activeLevel = 1;
-        applyActiveTheme();
-      }
-
       saveState();
       updateControlsUI();
       renderLevelSelector();
@@ -3118,9 +3078,9 @@
 
       if (state.debugMode) {
         SoundFX.levelUnlock();
-        showToast("🛠️ Debug Mode Activated! All levels & doors unlocked + answers revealed.", "success");
+        showToast("🛠️ Debug Mode Activated! All future doors unlocked + quiz answers revealed.", "success");
       } else {
-        showToast("🎄 Debug Mode Deactivated — Release Mode restored.", "info");
+        showToast("🎄 Debug Mode Deactivated — Release Mode restored (all realms open, answers hidden).", "info");
       }
     }
 
