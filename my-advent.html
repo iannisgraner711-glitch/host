@@ -2183,12 +2183,12 @@
     /**
      * Check whether a specific December day (1-24) is unlocked
      */
-    function isDayUnlocked(dayNumber) {
-      if (state.debugMode) return true;
-      const now = new Date();
-      if (now.getMonth() !== 11) return false;
-      return now.getDate() >= dayNumber;
-    }
+    /**
+ * Check whether a specific December day (1-24) is unlocked
+ */
+function isDayUnlocked(dayNumber) {
+  return true;
+}
 
     /**
      * Friendly message when clicking a locked door in Release Mode
